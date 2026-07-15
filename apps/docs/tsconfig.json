@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["**/*", ".react-router/types/**/*"],
+  "compilerOptions": {
+    "rootDirs": [".", "./.react-router/types"],
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@/*": ["./app/*"],
+      "@mahirocoko/theme": ["../../packages/theme/src/index.ts"],
+      "@mahirocoko/ui": ["../../packages/ui/src/index.ts"],
+      "collections/*": ["./.source/*"]
+    }
+  }
+}

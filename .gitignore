@@ -1,0 +1,25 @@
+.agent-state/
+.letta/
+.cocoindex_code/
+.playwright-cli/
+
+node_modules/
+dist/
+build/
+.source/
+.react-router/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.tgz
+*.tsbuildinfo
+.DS_Store
+# CocoIndex Code (ccc)
+/.cocoindex_code/

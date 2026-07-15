@@ -1,0 +1,22 @@
+{
+  "name": "@mahirocoko/recipe-workspace-settings",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "@mahirocoko/ui": "workspace:*",
+    "react": "19.2.7"
+  },
+  "devDependencies": {
+    "@mahirocoko/ui": "workspace:*",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

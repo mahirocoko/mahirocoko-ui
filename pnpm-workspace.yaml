@@ -1,0 +1,41 @@
+packages:
+  - apps/*
+  - packages/*
+  - recipes/*
+
+catalog:
+  '@axe-core/playwright': 4.12.1
+  '@base-ui/react': 1.6.0
+  '@fontsource-variable/geist': 5.2.9
+  '@fontsource-variable/jetbrains-mono': 5.2.8
+  '@playwright/test': 1.61.1
+  '@react-router/dev': 8.2.0
+  '@react-router/fs-routes': 8.2.0
+  '@react-router/node': 8.2.0
+  '@react-router/serve': 8.2.0
+  '@tailwindcss/cli': 4.3.2
+  '@tailwindcss/vite': 4.3.2
+  '@testing-library/jest-dom': 6.9.1
+  '@testing-library/react': 16.3.2
+  '@testing-library/user-event': 14.6.1
+  '@types/mdx': 2.0.14
+  '@types/node': 26.1.1
+  '@types/culori': 4.0.1
+  '@types/jsdom': 28.0.3
+  '@types/react': 19.2.17
+  '@types/react-dom': 19.2.3
+  culori: 4.0.2
+  fumadocs-core: 16.11.4
+  fumadocs-mdx: 15.1.1
+  react: 19.2.7
+  react-aria-components: 1.19.0
+  react-dom: 19.2.7
+  react-router: 8.2.0
+  tailwindcss: 4.3.2
+  tsdown: 0.22.7
+  typescript: 6.0.3
+  vite: 8.1.4
+  vitest: 4.1.10
+  zod: 4.4.3
+  jsdom: 29.1.1
+  isbot: 5.2.1
