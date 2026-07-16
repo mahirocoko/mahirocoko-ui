@@ -1,0 +1,89 @@
+{
+  "corpusId": "design-system-surface-atlas-2026-07",
+  "frozenAt": "2026-07-16",
+  "researchQuestion": "Which docs, component-example, token-explanation, and theme-authoring relationships should inform mahirocoko-ui Docs and Theme Editor v1?",
+  "retention": {
+    "proseAndMetadata": "project-private",
+    "rawCaptures": "session-local /tmp only; do not commit",
+    "reviewBy": "2026-08-16"
+  },
+  "sources": [
+    {
+      "sourceId": "DS01",
+      "name": "Fumadocs",
+      "role": "documentation-framework",
+      "officialOrigin": "https://www.fumadocs.dev",
+      "repository": "https://github.com/fuma-nama/fumadocs",
+      "publicRef": "dev@9eb7bf6",
+      "localEvidence": "/Users/mahiro/ghq/github.com/fuma-nama/fumadocs@98a899ae4",
+      "surfaces": [
+        "https://www.fumadocs.dev/docs",
+        "https://www.fumadocs.dev/docs/navigation",
+        "https://www.fumadocs.dev/docs/ui/search",
+        "https://www.fumadocs.dev/docs/ui/theme",
+        "https://www.fumadocs.dev/docs/guides/customize-ui"
+      ]
+    },
+    {
+      "sourceId": "DS02",
+      "name": "Intent UI",
+      "role": "component-system",
+      "officialOrigin": "https://intentui.com",
+      "repository": "https://github.com/intentui/intentui",
+      "publicRef": "3.x@2999ddaa",
+      "localEvidence": "/Users/mahiro/ghq/github.com/intentui/intentui@2999ddaa",
+      "surfaces": [
+        "https://intentui.com/docs/components/buttons/button",
+        "https://intentui.com/blocks/sidebar",
+        "https://intentui.com/docs/components/layouts/sidebar",
+        "https://intentui.com/docs/dark-mode/vite",
+        "https://design.intentui.com/themes"
+      ]
+    },
+    {
+      "sourceId": "DS03",
+      "name": "Ant Design",
+      "role": "component-and-theme-system",
+      "officialOrigin": "https://ant.design",
+      "repository": "https://github.com/ant-design/ant-design",
+      "publicRef": "master@a636f51; antd@6.5.1",
+      "localEvidence": null,
+      "surfaces": [
+        "https://ant.design/components/button/",
+        "https://ant.design/components/overview/",
+        "https://ant.design/docs/react/customize-theme/",
+        "https://ant.design/theme-editor"
+      ]
+    },
+    {
+      "sourceId": "DS04",
+      "name": "shadcn/ui",
+      "role": "component-source-distribution",
+      "officialOrigin": "https://ui.shadcn.com",
+      "repository": "https://github.com/shadcn-ui/ui",
+      "publicRef": "main@3a12463; shadcn@4.13.0",
+      "localEvidence": null,
+      "surfaces": [
+        "https://ui.shadcn.com/docs",
+        "https://ui.shadcn.com/docs/components/base/button",
+        "https://ui.shadcn.com/docs/theming",
+        "https://ui.shadcn.com/docs/components-json",
+        "https://ui.shadcn.com/docs/components/sidebar",
+        "https://ui.shadcn.com/create"
+      ]
+    },
+    {
+      "sourceId": "DS05",
+      "name": "Panda CSS",
+      "role": "styling-and-token-system",
+      "officialOrigin": "https://panda-css.com",
+      "repository": "https://github.com/chakra-ui/panda",
+      "publicRef": "main@3354022; @pandacss/dev@1.11.4",
+      "localEvidence": null,
+      "surfaces": [
+        "https://panda-css.com/docs/customization/theme",
+        "https://panda-css.com/docs/theming/tokens"
+      ]
+    }
+  ]
+}
