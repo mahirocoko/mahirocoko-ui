@@ -7,20 +7,18 @@ interface EvidenceHeaderProps {
 
 export function EvidenceHeader({ label }: EvidenceHeaderProps) {
   return (
-    <header className="site-header">
-      <Link to="/">
-        <strong>mahirocoko/ui</strong>
-      </Link>
-      <nav aria-label="Evidence navigation">
+    <aside className="route-context-bar" aria-label="Evidence context">
+      <div className="route-context-inner">
         <span>
-          {label} · {FOUNDATION_NAME}
+          Lab / {label} / {FOUNDATION_NAME}
         </span>
-        <Link to="/workspace/settings">Settings</Link>
-        <Link to="/contract-lab">States</Link>
-        <Link to="/theme-editor">Theme</Link>
-        <Link to="/specimen">Specimen</Link>
-        <Link to="/docs">Docs</Link>
-      </nav>
-    </header>
+        <nav aria-label="Evidence sections">
+          <Link to="/workspace/settings">Workspace</Link>
+          <Link to="/contract-lab">States</Link>
+          <Link to="/theme-editor">Theme</Link>
+          <Link to="/specimen">Components</Link>
+        </nav>
+      </div>
+    </aside>
   )
 }

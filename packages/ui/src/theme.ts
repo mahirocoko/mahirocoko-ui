@@ -3,6 +3,10 @@ import {
   defineComponentTheme,
   type ThemeDocument,
 } from '@mahirocoko/theme'
+import {
+  DEFAULT_DARK_SEMANTIC_TOKENS,
+  DEFAULT_LIGHT_SEMANTIC_TOKENS,
+} from './default-semantic-palettes'
 
 export const DEFAULT_THEME: ThemeDocument = {
   schemaVersion: 1,
@@ -21,6 +25,12 @@ export const DEFAULT_THEME: ThemeDocument = {
     fontSizeBase: 16,
     radiusBase: 8,
     controlHeight: 40,
+  },
+  overrides: {
+    semantic: {
+      light: DEFAULT_LIGHT_SEMANTIC_TOKENS,
+      dark: DEFAULT_DARK_SEMANTIC_TOKENS,
+    },
   },
 }
 

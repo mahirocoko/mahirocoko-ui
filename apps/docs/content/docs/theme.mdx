@@ -5,12 +5,14 @@ description: Global, semantic, and component tokens with runtime application and
 
 ## Canonical source
 
-Typed JSON overrides are canonical. Runtime variables, TypeScript configuration, and CSS are deterministic projections.
+Typed JSON overrides are canonical. Runtime variables, TypeScript configuration, and CSS are deterministic projections. Authored semantic values are exported exactly as selected.
 
 ## Layers
 
-Global seeds derive private role ramps and explicit light/dark semantic usage roles. Every semantic color family owns base, hover, active, on-color, subtle, border, and text outputs. Component defaults inherit those roles and may be overridden explicitly. Comfortable and compact density derive from a base control height.
+Light and dark own separate semantic maps. Every color family owns base, hover, active, on-color, subtle, border, and text outputs per mode. Authored values are authoritative; Global seeds derive only missing fallback roles. Contrast diagnostics report failures without mutating authored values. Component defaults inherit the resolved mode roles and may be overridden explicitly. Comfortable and compact density derive from a base control height.
 
 ## First editor slice
 
-The first editor covers primary, neutral, success, info, warning, and danger seeds; font family and base size; base radius and control height; and Button and Field component overrides. Contrast failures are visible and never silently rewritten. Curated color families remain gated behind acceptance of the generated color specimen.
+The editor exposes every light/dark semantic color in grouped controls, identifies authored versus fallback values, and provides explicit mode/group fallback actions. Seed families, font family and base size, radius/control height, and Button/Field overrides remain available. Seed edits never replace authored mode colors automatically. Contrast failures remain visible and are never silently rewritten.
+
+The shared header switch controls only the Docs App shell and persists its selection. Editor preview colors remain scoped and independent, so an invalid candidate cannot recolor the controls used to repair it. Component Specimen and archived candidate overlays follow their own nearest theme root.

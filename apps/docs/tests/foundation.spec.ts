@@ -1,6 +1,213 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+test.describe('Docs App front door', () => {
+  test('renders truthful product and proof content before hydration', async ({ request }) => {
+    const response = await request.get('/')
+    const html = await response.text()
+
+    expect(response.ok()).toBe(true)
+    expect(html).toContain('Own the reusable layer. Keep every product distinct.')
+    expect(html).toContain('Executable system sheet')
+    expect(html).toContain('Theme resolves')
+    expect(html).toContain('UI behaves')
+    expect(html).toContain('Recipe stays local')
+    expect(html).toContain('Package publication and broad recipe coverage are not established.')
+  })
+
+  test('preserves the complete composition and narrow geometry', async ({ page, browserName }) => {
+    await page.goto('/')
+
+    await expect(
+      page.getByRole('heading', {
+        name: 'Own the reusable layer. Keep every product distinct.',
+      }),
+    ).toBeVisible()
+    await expect(
+      page.getByRole('heading', {
+        name: 'One system contract, visible across three ownership layers.',
+      }),
+    ).toBeVisible()
+    await expect(page.locator('.system-sheet-panel')).toHaveCount(3)
+    await expect(page.locator('.docs-directory-grid > section')).toHaveCount(4)
+
+    const homeLink = page.getByRole('link', { name: 'mahirocoko UI home' })
+    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
+    await expect(homeLink).toBeFocused()
+    await expect
+      .poll(() => homeLink.evaluate((element) => getComputedStyle(element).outlineStyle))
+      .not.toBe('none')
+
+    const workspaceName = page.getByRole('textbox', { name: 'Workspace name' })
+    await workspaceName.fill('Hiro Lab')
+    await expect(page.locator('.system-sheet-recipe-title strong')).toHaveText('Hiro Lab')
+
+    const framework = page.locator('.system-sheet-components .mk-select-trigger')
+    await framework.click()
+    await page.getByRole('option', { name: /Vite/ }).click()
+    await expect(page.locator('.system-sheet-recipe-body dd').first()).toHaveText('Vite')
+
+    await page.getByRole('button', { name: 'Save preview' }).click()
+    await expect(page.getByText('Preview revision 1 saved locally.')).toBeVisible()
+
+    const dialogTrigger = page.getByRole('button', { name: 'Review recipe' })
+    await dialogTrigger.click()
+    const dialog = page.getByRole('dialog', { name: 'Review this app-owned recipe' })
+    await expect(dialog).toContainText('Hiro Lab')
+    await dialog.getByRole('button', { name: 'Return to the sheet' }).click()
+    await expect(dialogTrigger).toBeFocused()
+
+    await expect(page.getByRole('link', { name: /Read the docs/ }).first()).toHaveAttribute(
+      'href',
+      '/docs',
+    )
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBe(0)
+
+    await page.setViewportSize({ width: 320, height: 800 })
+    await page.goto('/')
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBe(0)
+    const mobileMenu = page.locator('.site-mobile-menu summary')
+    expect(
+      await mobileMenu.evaluate((element) => element.getBoundingClientRect().height),
+    ).toBeGreaterThanOrEqual(44)
+    await mobileMenu.click()
+    expect(
+      await page
+        .locator('.site-mobile-menu-panel')
+        .getByRole('link', { name: 'Docs', exact: true })
+        .evaluate((element) => element.getBoundingClientRect().height),
+    ).toBeGreaterThanOrEqual(44)
+    await expect(page.getByText('Executable system sheet')).toBeVisible()
+    await expect(page.getByText('Foundation status')).toBeVisible()
+  })
+})
+
+test.describe('shared application shell', () => {
+  test('keeps one header and footer across primary routes', async ({ page }) => {
+    for (const path of [
+      '/',
+      '/docs',
+      '/specimen',
+      '/theme-editor',
+      '/workspace/settings',
+      '/contract-lab',
+    ]) {
+      await page.goto(path)
+      await expect(page.locator('.site-chrome-header')).toHaveCount(1)
+      await expect(page.locator('.site-chrome-footer')).toHaveCount(1)
+      await expect(page.getByRole('link', { name: 'mahirocoko UI home' })).toHaveAttribute(
+        'href',
+        '/',
+      )
+      await expect(page.locator('.site-footer-wordmark')).toHaveText('mahirocoko/ui')
+      await expect(page.locator('html')).toHaveAttribute('data-mahiro-mode', 'dark')
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      ).toBe(0)
+    }
+
+    if ((page.viewportSize()?.width ?? 0) <= 680) {
+      await page.goto('/')
+      await page.locator('.site-mobile-menu summary').click()
+      for (const label of ['Theme', 'Workspace', 'Evidence']) {
+        const link = page.locator('.site-mobile-menu-panel').getByRole('link', { name: label })
+        await expect(link).toBeVisible()
+        expect(
+          await link.evaluate((element) => element.getBoundingClientRect().height),
+        ).toBeGreaterThanOrEqual(44)
+      }
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    }
+  })
+
+  test('switches and persists the app color mode from the header', async ({ page }) => {
+    await page.goto('/')
+    const root = page.locator('html')
+    const toggle = page.getByRole('button', { name: 'Switch to light mode' })
+
+    await expect(root).toHaveAttribute('data-mahiro-mode', 'dark')
+    await expect(toggle).toBeVisible()
+    expect(
+      await toggle.evaluate((element) => element.getBoundingClientRect().height),
+    ).toBeGreaterThanOrEqual((page.viewportSize()?.width ?? 0) <= 680 ? 44 : 36)
+
+    await toggle.focus()
+    await page.keyboard.press('Enter')
+    await expect(root).toHaveAttribute('data-mahiro-mode', 'light')
+    await expect(page.getByRole('button', { name: 'Switch to dark mode' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(247, 247, 248)')
+    await expect(page.locator('.site-theme-icon-sun')).toBeVisible()
+    await expect(page.locator('.site-theme-icon-moon')).toBeHidden()
+    expect(await page.evaluate(() => localStorage.getItem('mahirocoko.ui.mode'))).toBe('light')
+
+    await page.goto('/docs')
+    await expect(root).toHaveAttribute('data-mahiro-mode', 'light')
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(root).toHaveAttribute('data-mahiro-mode', 'light')
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+    await expect(root).toHaveAttribute('data-mahiro-mode', 'dark')
+    await expect(page.getByRole('button', { name: 'Switch to light mode' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
+    expect(await page.evaluate(() => localStorage.getItem('mahirocoko.ui.mode'))).toBe('dark')
+  })
+
+  test('loads the English and Thai application font stack', async ({ page }) => {
+    await page.goto('/specimen')
+    await page.evaluate(async () => {
+      await document.fonts.ready
+    })
+
+    const fontFamily = await page
+      .locator('body')
+      .evaluate((element) => getComputedStyle(element).fontFamily)
+    expect(fontFamily).toContain('Manrope Variable')
+    expect(fontFamily).toContain('Noto Sans Thai Variable')
+    expect(
+      await page.evaluate(() => document.fonts.check('16px "Manrope Variable"', 'mahirocoko')),
+    ).toBe(true)
+    expect(
+      await page.evaluate(() =>
+        document.fonts.check('16px "Noto Sans Thai Variable"', 'ระบบที่ดีควรอ่านง่าย'),
+      ),
+    ).toBe(true)
+    await expect(page.getByText('ระบบที่ดีควรอ่านง่ายทั้งภาษาไทยและภาษาอังกฤษ')).toBeVisible()
+  })
+
+  test('keeps shared chrome around archived visual surfaces', async ({ page }) => {
+    for (const path of ['/visual/a', '/visual/b', '/visual/c']) {
+      await page.goto(path)
+      await expect(page.locator('.site-chrome-header')).toHaveCount(1)
+      await expect(page.locator('.site-chrome-footer')).toHaveCount(1)
+      await expect(page.locator('.site-chrome-header')).toHaveCSS(
+        'border-bottom-color',
+        'rgb(38, 39, 45)',
+      )
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      ).toBe(0)
+    }
+  })
+})
+
 test.describe('SSR and framework form', () => {
   test('renders useful settings HTML before hydration', async ({ request }) => {
     const response = await request.get('/workspace/settings')
@@ -98,16 +305,19 @@ test.describe('owned interaction contract', () => {
 })
 
 test.describe('theme engine', () => {
-  test('applies global seeds and density at the app root', async ({ page }) => {
+  test('keeps fallback generation explicit and applies density inside the preview', async ({
+    page,
+  }) => {
     await page.goto('/theme-editor')
-    const root = page.locator('html')
+    const previewRoot = page.locator('.editor-theme-preview-root')
+    await page.getByText('Seed families & hex', { exact: true }).click()
     const familyButtonHeight = await page
       .getByRole('button', { name: 'Blue' })
       .evaluate((element) => element.getBoundingClientRect().height)
     expect(familyButtonHeight).toBeGreaterThanOrEqual(
       (page.viewportSize()?.width ?? 0) <= 680 ? 44 : 36,
     )
-    const original = await root.evaluate((element) =>
+    const original = await previewRoot.evaluate((element) =>
       getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
     )
 
@@ -118,11 +328,32 @@ test.describe('theme engine', () => {
     )
     await expect
       .poll(() =>
-        root.evaluate((element) =>
+        previewRoot.evaluate((element) =>
+          getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
+        ),
+      )
+      .toBe(original)
+    await page.getByRole('button', { name: /Replace \d+ dark values from seeds/ }).click()
+    await expect
+      .poll(() =>
+        previewRoot.evaluate((element) =>
           getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
         ),
       )
       .not.toBe(original)
+    await expect(
+      page.getByRole('button', { name: 'Replace 0 dark values from seeds' }),
+    ).toBeDisabled()
+    await expect(page.getByText(/Replaced \d+ dark values from seeds/)).toBeVisible()
+    await page.getByRole('button', { name: 'Undo' }).click()
+    await expect
+      .poll(() =>
+        previewRoot.evaluate((element) =>
+          getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
+        ),
+      )
+      .toBe(original)
+    await page.getByRole('button', { name: /Replace \d+ dark values from seeds/ }).click()
 
     for (const family of [
       'Blue',
@@ -135,21 +366,23 @@ test.describe('theme engine', () => {
       'Rose',
     ]) {
       await page.getByRole('button', { name: family }).click()
+      await page.getByRole('button', { name: /Replace \d+ dark values from seeds/ }).click()
       await expect(page.getByText('0 contrast findings')).toBeVisible()
     }
     for (const family of ['Gray', 'Zinc', 'Slate', 'Neutral', 'Stone']) {
       await page.getByRole('button', { name: family }).click()
+      await page.getByRole('button', { name: /Replace \d+ dark values from seeds/ }).click()
       await expect(page.getByText('0 contrast findings')).toBeVisible()
     }
 
-    await page.getByText('Advanced Hex', { exact: true }).click()
+    await page.getByText('Fallback seed hex', { exact: true }).click()
     await page.locator('.editor-advanced-colors').getByLabel('Primary').fill('#7a3ee6')
     await expect(page.getByText(/Custom · #7A3EE6/i)).toBeVisible()
 
     const densityTrigger = page.locator('.mk-select-trigger').filter({ hasText: 'Comfortable' })
     await densityTrigger.click()
     await page.getByRole('option', { name: 'Compact' }).click()
-    await expect(root).toHaveAttribute('data-mahiro-density', 'compact')
+    await expect(previewRoot).toHaveAttribute('data-mahiro-density', 'compact')
 
     await page.getByRole('textbox', { name: 'Button inline padding' }).fill('20px')
     const expectedPadding = (page.viewportSize()?.width ?? 0) <= 680 ? '22px' : '20px'
@@ -159,11 +392,80 @@ test.describe('theme engine', () => {
     )
   })
 
+  test('authors light and dark colors independently without contrast mutation', async ({
+    page,
+  }) => {
+    await page.goto('/theme-editor')
+    const appRoot = page.locator('html')
+    const previewRoot = page.locator('.editor-theme-preview-root')
+    const primaryGroup = page.locator('.editor-mode-color-group[data-group="primary"]')
+
+    await primaryGroup.locator('summary').click()
+    await primaryGroup.getByLabel('dark Primary', { exact: true }).fill('#ffffff')
+    await expect
+      .poll(() =>
+        previewRoot.evaluate((element) =>
+          getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
+        ),
+      )
+      .toBe('#FFFFFF')
+    await expect
+      .poll(() =>
+        appRoot.evaluate((element) =>
+          getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
+        ),
+      )
+      .toBe('#246BFD')
+    await expect(page.getByText(/[1-9]\d* contrast findings/)).toBeVisible()
+    expect(
+      (await new AxeBuilder({ page }).exclude('.editor-theme-preview-root').analyze()).violations,
+    ).toEqual([])
+
+    const modeTrigger = page.locator('.mk-select-trigger').filter({ hasText: 'Dark' })
+    await modeTrigger.click()
+    await page.getByRole('option', { name: 'Light' }).click()
+    await expect(previewRoot).toHaveAttribute('data-mahiro-mode', 'light')
+    await expect(appRoot).toHaveAttribute('data-mahiro-mode', 'dark')
+    await expect
+      .poll(() =>
+        previewRoot.evaluate((element) =>
+          getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
+        ),
+      )
+      .toBe('#246BFD')
+
+    await primaryGroup.getByLabel('light Primary', { exact: true }).fill('#334455')
+    await expect
+      .poll(() =>
+        previewRoot.evaluate((element) =>
+          getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
+        ),
+      )
+      .toBe('#334455')
+
+    await page.locator('.mk-select-trigger').filter({ hasText: 'Light' }).click()
+    await page.getByRole('option', { name: 'Dark' }).click()
+    await expect
+      .poll(() =>
+        previewRoot.evaluate((element) =>
+          getComputedStyle(element).getPropertyValue('--mh-semantic-color-primary'),
+        ),
+      )
+      .toBe('#FFFFFF')
+
+    await expect(page.getByRole('textbox', { name: 'Canonical JSON theme' })).toHaveValue(
+      /"light": \{[\s\S]*"colorPrimary": "#334455"[\s\S]*"dark": \{[\s\S]*"colorPrimary": "#FFFFFF"/,
+    )
+  })
+
   test('renders canonical export and contrast diagnostics', async ({ page }) => {
     await page.goto('/theme-editor')
     await expect(page.getByText('Canonical export')).toBeVisible()
     await expect(page.getByRole('textbox', { name: 'Canonical JSON theme' })).toHaveValue(
       /"schemaVersion": 1/,
+    )
+    await expect(page.getByRole('textbox', { name: 'Canonical JSON theme' })).toHaveValue(
+      /"semantic": \{[\s\S]*"light": \{[\s\S]*"dark": \{/,
     )
     await expect(page.locator('.diagnostic-list > div')).not.toHaveCount(0)
   })
@@ -172,6 +474,7 @@ test.describe('theme engine', () => {
 test.describe('accessibility and environment', () => {
   test('has no automated accessibility violations on primary surfaces', async ({ page }) => {
     for (const path of [
+      '/',
       '/workspace/settings',
       '/contract-lab',
       '/theme-editor',
@@ -186,6 +489,13 @@ test.describe('accessibility and environment', () => {
 
   test('keeps transitions effectively disabled with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    const landingDurationMs = await page
+      .getByRole('link', { name: /Read the docs/ })
+      .first()
+      .evaluate((element) => Number.parseFloat(getComputedStyle(element).transitionDuration) * 1000)
+    expect(landingDurationMs).toBeLessThanOrEqual(1)
+
     await page.goto('/contract-lab')
     await page.getByRole('button', { name: 'Open dialog' }).click()
     const duration = await page
@@ -318,8 +628,14 @@ test.describe('component quality specimen', () => {
     await page.keyboard.press('Escape')
     await expect(longDialog).not.toBeVisible()
 
-    await page.getByRole('button', { name: 'Dark preview' }).click()
+    const specimenRoot = page.locator('.specimen-page')
     await expect(page.locator('html')).toHaveAttribute('data-mahiro-mode', 'dark')
+    await expect(specimenRoot).toHaveAttribute('data-mahiro-mode', 'dark')
+    await page.getByRole('button', { name: 'Light preview' }).click()
+    await expect(specimenRoot).toHaveAttribute('data-mahiro-mode', 'light')
+    await expect(page.locator('html')).toHaveAttribute('data-mahiro-mode', 'dark')
+    await page.getByRole('button', { name: 'Dark preview' }).click()
+    await expect(specimenRoot).toHaveAttribute('data-mahiro-mode', 'dark')
     await page.waitForTimeout(180)
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 
@@ -343,7 +659,11 @@ test.describe('visual candidate isolation', () => {
   test('keeps matched candidates functional, accessible, and width-safe', async ({ page }) => {
     for (const id of ['a', 'b', 'c']) {
       await page.goto(`/visual/${id}`)
-      await expect(page.locator('html')).toHaveAttribute('data-mahiro-theme', `candidate-${id}`)
+      await expect(page.locator('html')).toHaveAttribute('data-mahiro-theme', 'mahirocoko-docs-app')
+      await expect(page.locator('.visual-candidate')).toHaveAttribute(
+        'data-mahiro-theme',
+        `candidate-${id}`,
+      )
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -360,6 +680,17 @@ test.describe('visual candidate isolation', () => {
       await deleteTrigger.click()
       const dialog = page.getByRole('dialog', { name: 'Delete this workspace?' })
       await expect(dialog).toBeVisible()
+      await expect(dialog).toHaveCSS(
+        '--mh-semantic-color-background',
+        await page
+          .locator('.visual-candidate')
+          .evaluate((element) =>
+            getComputedStyle(element).getPropertyValue('--mh-semantic-color-background').trim(),
+          ),
+      )
+      expect(
+        await dialog.evaluate((element) => element.closest('.visual-candidate') !== null),
+      ).toBe(true)
       await page.keyboard.press('Escape')
       await expect(dialog).not.toBeVisible()
       await expect(deleteTrigger).toBeFocused()

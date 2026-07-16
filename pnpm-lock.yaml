@@ -18,6 +18,12 @@ catalogs:
     '@fontsource-variable/jetbrains-mono':
       specifier: 5.2.8
       version: 5.2.8
+    '@fontsource-variable/manrope':
+      specifier: 5.2.8
+      version: 5.2.8
+    '@fontsource-variable/noto-sans-thai':
+      specifier: 5.2.8
+      version: 5.2.8
     '@playwright/test':
       specifier: 1.61.1
       version: 1.61.1
@@ -117,6 +123,12 @@ importers:
         specifier: 'catalog:'
         version: 5.2.9
       '@fontsource-variable/jetbrains-mono':
+        specifier: 'catalog:'
+        version: 5.2.8
+      '@fontsource-variable/manrope':
+        specifier: 'catalog:'
+        version: 5.2.8
+      '@fontsource-variable/noto-sans-thai':
         specifier: 'catalog:'
         version: 5.2.8
       '@mahirocoko/recipe-workspace-settings':
@@ -764,6 +776,12 @@ packages:
 
   '@fontsource-variable/jetbrains-mono@5.2.8':
     resolution: {integrity: sha512-WBA9elru6Jdp5df2mES55wuOO0WIrn3kpXnI4+W2ek5u3ZgLS9XS4gmIlcQhiZOWEKl95meYdvK7xI+ETLCq/Q==}
+
+  '@fontsource-variable/manrope@5.2.8':
+    resolution: {integrity: sha512-nc9lOuCRz73UHnovDE2bwXUdghE2SEOc7Aii0qGe3CLyE03W1a7VnY5Z6euRiapiKbCkGS+eXbY3s/kvWeGeSw==}
+
+  '@fontsource-variable/noto-sans-thai@5.2.8':
+    resolution: {integrity: sha512-btwMwVkcyGHc7UuC4+JJqiIrXxdswIA6RPzqiJ35dkD9ECfMM+1qECenQkaFPCiMWXfQvk0lV/N1BgBIq9ztdA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -3451,6 +3469,10 @@ snapshots:
   '@fontsource-variable/geist@5.2.9': {}
 
   '@fontsource-variable/jetbrains-mono@5.2.8': {}
+
+  '@fontsource-variable/manrope@5.2.8': {}
+
+  '@fontsource-variable/noto-sans-thai@5.2.8': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

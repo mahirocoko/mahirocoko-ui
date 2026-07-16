@@ -1,20 +1,22 @@
 # 002 — Color system and Button matrix
 
-Date: 2026-07-15  
-Status: accepted for bounded specimen implementation
+Date: 2026-07-15; explicit mode-color correction 2026-07-16
+Status: implemented; Mahiro foreground review pending
 
 ## Decision
 
 Color resolves through one owned pipeline:
 
 ```text
-Theme seed
-→ private derived role ramps
-→ light/dark semantic usage roles
-→ component presentation
+Authored light semantic roles ─┐
+Authored dark semantic roles  ─┼→ selected mode → component presentation
+Seed-derived missing fallback ┘
+                              → read-only contrast diagnostics
 ```
 
-Canonical seeds are `primary`, `neutral`, `success`, `info`, `warning`, and `danger`. The compiler derives named usage roles rather than exposing copied numeric palette steps:
+Canonical seeds remain `primary`, `neutral`, `success`, `info`, `warning`, and `danger`, but they are fallback-generation input rather than silent authority over authored colors. `overrides.semantic.light` and `overrides.semantic.dark` are the canonical per-mode authoring layer. An authored token always wins unchanged; only a missing token is generated from the seed. This keeps schema v1 and existing seed-only themes compatible.
+
+Each mode authors named usage roles rather than copied numeric palette steps:
 
 - base, hover, active, and on-color
 - subtle, subtle-hover, subtle-active, and paired on-subtle content
@@ -51,7 +53,7 @@ Official preset status is not an accessibility guarantee. Several Ant step-six s
 - Live theme editor inspected at `https://design.intentui.com/themes`.
 - Source inspected at Intent UI `3.x` commit `2999ddaa7bd174f9a0a60b9d6ca28aef3fa9a6d3`.
 - Keep: curated Gray/Primary/Accent/Success/Info/Warning/Danger controls, light/dark whole-component preview, subtle foreground/background pairs, and local component state variables.
-- Adapt: future family selectors will write canonical owned hex seeds and retain Advanced Hex rather than importing Intent presets or React Aria anatomy.
+- Adapt: fallback-family selectors write canonical owned seed hex and retain direct fallback-seed editing rather than importing Intent presets or React Aria anatomy.
 - Reject: its mixed single `intent` Button axis and flat token ownership as the target architecture.
 
 ### RENSEISpace-FE
@@ -76,6 +78,14 @@ The pre-decision spike variants map as follows:
 
 The repo has not shipped, so the old mixed axis is removed rather than retained as permanent compatibility sugar.
 
+## Explicit mode-color correction
+
+Mahiro rejected automatic dark-mode color correction as a default authoring behavior. A user-selected Primary, Danger, Success, Info, Warning, or Neutral solid must not silently shift hue/lightness merely because the active mode changes or a contrast target is missed.
+
+The default theme therefore carries complete light and dark semantic maps. Its selected solid colors remain identical across modes and equal their authored seeds; surfaces, content, subtle states, borders, and focus roles remain independently authored for each mode. Products may intentionally choose different solids per mode by editing those values directly.
+
+Seed derivation remains available for old/partial documents and as an explicit Theme Editor action. Changing a seed never regenerates an authored mode automatically. Contrast diagnostics inspect the resolved result, report failures, and never mutate source, runtime values, CSS, JSON, or TypeScript export.
+
 ## Accessibility gate
 
 For every generated role in light and dark:
@@ -86,13 +96,19 @@ For every generated role in light and dark:
 - color never carries destructive/status meaning alone
 - Button matrix remains operable in forced colors and at 320px
 
-Eligible light-mode solid seeds retain their authored brightness and chroma instead of being forced onto one dark lightness target. Foreground choice and state correction remain adaptive: the compiler adjusts only combinations that miss their declared threshold. Surface text and on-subtle content are separate roles, so outlined/text treatments can stay bright while Filled remains readable through hover and active surfaces. Explicit semantic overrides remain visible through diagnostics rather than being silently rewritten.
+Seed-derived fallback generation may still solve its own generated combinations so legacy/partial themes start from a usable palette. That correction never crosses into authored per-mode values. Surface text and on-subtle content remain separate roles, so outlined/text treatments can be authored independently from Filled surfaces.
 
 Mahiro's accepted foreground correction uses an Intent UI / Ant Design-adjacent brightness posture without copying either system's palette or component trade dress. The canonical light palette now keeps vivid Primary and Danger solids, increases Success and Info chroma, and allows Warning to use dark content on a bright amber surface.
 
 ## Theme Editor adoption
 
-The accepted color gate unlocks curated authoring controls without exposing numeric palette steps. Theme Editor offers eight owned Primary families and five Neutral families. Selection writes canonical seed hex values; `Advanced Hex` retains direct control over all six seeds. Every curated Primary × Neutral × light/dark combination must produce zero diagnostics before the option remains in the picker.
+Theme Editor exposes all semantic colors grouped by Canvas/Text/Border, Neutral, Primary, Danger, Success, Info, Warning, and Focus for the selected mode. Every control identifies whether its value is authored or fallback. Users may clear one group/mode to fallback or explicitly replace one mode from current seeds; neither action happens silently.
+
+The candidate theme is scoped to the preview root, never the editor shell, so an intentionally inaccessible palette cannot hide the controls needed to repair it. Bulk clear/replace actions state the affected count and provide one-step Undo. Passing diagnostics remain available behind a compact disclosure while failures stay visible.
+
+The Docs App's persisted header switch controls the app shell only. Component Specimen and archived visual candidates retain independent scoped modes; Dialog portals mount in the nearest explicit theme root so overlays preserve the proof surface's authored colors.
+
+The eight Primary and five Neutral family selectors now edit fallback seeds only. `Fallback seed hex` retains direct control over all six seeds. Every generated fallback combination must produce zero diagnostics before the option remains in the picker, while authored values may intentionally remain as visible findings until the user corrects them.
 
 ## Deferred adoption triggers
 

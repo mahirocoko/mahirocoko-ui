@@ -420,6 +420,27 @@ function resolveComponent(
   )
 }
 
+function resolveSemanticTokensFromCanonical(
+  document: ThemeDocument,
+  mode: ThemeMode,
+): SemanticTokens {
+  const semantic = deriveSemanticTokens(document.seed, mode)
+  const authored = document.overrides?.semantic?.[mode]
+  for (const token of SEMANTIC_TOKEN_NAMES) {
+    const value = authored?.[token]
+    if (value !== undefined && value !== null) semantic[token] = value
+  }
+  return semantic
+}
+
+/**
+ * Resolves one complete mode palette. Authored semantic values are authoritative;
+ * only missing values use seed-derived fallback generation.
+ */
+export function resolveSemanticTokens(document: ThemeDocument, mode: ThemeMode): SemanticTokens {
+  return resolveSemanticTokensFromCanonical(canonicalizeThemeDocument(document), mode)
+}
+
 function kebabCase(value: string): string {
   return value
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
@@ -456,12 +477,7 @@ function flattenVariables(
 export function compileTheme(document: ThemeDocument, options: CompileThemeOptions): ResolvedTheme {
   const canonical = canonicalizeThemeDocument(document)
   const global = globalTokens(canonical)
-  const semantic = deriveSemanticTokens(canonical.seed, options.mode)
-  const semanticOverrides = canonical.overrides?.semantic?.[options.mode]
-  for (const token of SEMANTIC_TOKEN_NAMES) {
-    const value = semanticOverrides?.[token]
-    if (value) semantic[token] = value
-  }
+  const semantic = resolveSemanticTokensFromCanonical(canonical, options.mode)
 
   const components: ResolvedTheme['components'] = {}
   for (const componentId of Object.keys(options.components ?? {}).sort()) {

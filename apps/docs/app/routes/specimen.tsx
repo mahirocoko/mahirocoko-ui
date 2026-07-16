@@ -10,11 +10,11 @@ import {
   BUTTON_VARIANTS,
   type ButtonColor,
   type ButtonVariant,
-  DEFAULT_THEME,
   UI_COMPONENT_THEMES,
 } from '@mahirocoko/ui'
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { APP_THEME } from '@/lib/app-theme'
 import { Button, Dialog, Select, TextField } from '@/lib/foundation'
 import type { Route } from './+types/specimen'
 
@@ -142,12 +142,13 @@ function SearchIcon() {
 
 export default function SpecimenRoute() {
   const runtimeRef = useRef<ThemeRuntimeHandle | null>(null)
-  const [mode, setMode] = useState<ThemeMode>('light')
+  const themeRootRef = useRef<HTMLDivElement | null>(null)
+  const [mode, setMode] = useState<ThemeMode>('dark')
   const [displayName, setDisplayName] = useState('Mahiro')
   const [framework, setFramework] = useState('react-router')
   const resolvedTheme = useMemo(
     () =>
-      compileTheme(DEFAULT_THEME, {
+      compileTheme(APP_THEME, {
         mode,
         density: 'comfortable',
         components: UI_COMPONENT_THEMES,
@@ -156,7 +157,9 @@ export default function SpecimenRoute() {
   )
 
   useEffect(() => {
-    runtimeRef.current = applyThemeToElement(document.documentElement, DEFAULT_THEME, {
+    const themeRoot = themeRootRef.current
+    if (!themeRoot) return
+    runtimeRef.current = applyThemeToElement(themeRoot, APP_THEME, {
       mode,
       density: 'comfortable',
       components: UI_COMPONENT_THEMES,
@@ -168,11 +171,15 @@ export default function SpecimenRoute() {
   }, [mode])
 
   return (
-    <div className="specimen-page">
-      <header className="specimen-topbar">
-        <Link to="/" className="specimen-brand">
-          mahirocoko/ui
-        </Link>
+    <div
+      className="specimen-page"
+      data-mahiro-theme={APP_THEME.id}
+      data-mahiro-mode={mode}
+      data-mahiro-density="comfortable"
+      ref={themeRootRef}
+    >
+      <section className="specimen-topbar" aria-label="Component specimen navigation">
+        <span className="specimen-context">Components / specimen</span>
         <nav aria-label="Specimen sections">
           <a href="#type">Type</a>
           <a href="#color">Color</a>
@@ -189,7 +196,7 @@ export default function SpecimenRoute() {
         >
           {mode === 'light' ? 'Dark preview' : 'Light preview'}
         </Button>
-      </header>
+      </section>
 
       <main className="specimen-main">
         <header className="specimen-intro">
@@ -200,7 +207,8 @@ export default function SpecimenRoute() {
             component anatomy. Whole-surface visual work remains blocked until this gate passes.
           </p>
           <div className="specimen-receipt">
-            <span>Geist Variable</span>
+            <span>Manrope Variable</span>
+            <span>Noto Sans Thai Variable</span>
             <span>JetBrains Mono Variable</span>
             <span>44px touch · 38px default desktop</span>
             <span>Ant + Intent UI + RENSEISpace color evidence</span>
@@ -230,6 +238,10 @@ export default function SpecimenRoute() {
                 Theme inheritance should remain legible in code, in documentation, and in the
                 product. Rhythm is authored rather than inherited from browser defaults.
               </p>
+            </div>
+            <div className="specimen-thai-row">
+              <code>Thai fallback · Noto Sans Thai Variable</code>
+              <p lang="th">ระบบที่ดีควรอ่านง่ายทั้งภาษาไทยและภาษาอังกฤษ</p>
             </div>
             <div className="specimen-meta-row">
               <code>UI · 14/20</code>

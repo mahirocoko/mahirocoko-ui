@@ -182,6 +182,58 @@ describe('Select', () => {
 })
 
 describe('Dialog', () => {
+  it('mounts a default-open portal inside the nearest scoped theme root', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <section data-mahiro-theme="default-open-scope">
+        <Dialog defaultOpen trigger="Default-open trigger" title="Default-open dialog" />
+      </section>,
+    )
+
+    const themeRoot = container.querySelector('[data-mahiro-theme]')
+    const dialog = await screen.findByRole('dialog', { name: 'Default-open dialog' })
+
+    expect(themeRoot).toContainElement(dialog)
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+
+  it('mounts a controlled-open portal inside the nearest scoped theme root', async () => {
+    const view = render(
+      <section data-mahiro-theme="controlled-open-scope">
+        <Dialog open trigger="Controlled-open trigger" title="Controlled-open dialog" />
+      </section>,
+    )
+
+    const themeRoot = view.container.querySelector('[data-mahiro-theme]')
+    const dialog = await screen.findByRole('dialog', { name: 'Controlled-open dialog' })
+
+    expect(themeRoot).toContainElement(dialog)
+    view.rerender(
+      <section data-mahiro-theme="controlled-open-scope">
+        <Dialog open={false} trigger="Controlled-open trigger" title="Controlled-open dialog" />
+      </section>,
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+
+  it('keeps portal content inside the nearest scoped theme root', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <section data-mahiro-theme="scoped-test">
+        <Dialog trigger="Open scoped dialog" title="Scoped dialog" />
+      </section>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open scoped dialog' }))
+    const themeRoot = container.querySelector('[data-mahiro-theme]')
+    const dialog = await screen.findByRole('dialog', { name: 'Scoped dialog' })
+
+    expect(themeRoot).toContainElement(dialog)
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+
   it('composes an owned Button trigger without nesting buttons', () => {
     render(
       <Dialog

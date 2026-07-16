@@ -1,13 +1,13 @@
 # Component specimen verification
 
 Date: 2026-07-15  
-Status: automated gate passed; awaiting Mahiro visual acceptance
+Status: automated gate passed; bounded foreground direction accepted by Mahiro
 
 ## Scope
 
 The rejected first visual round exposed a component-level quality gap. The replacement gate rebuilds and verifies:
 
-- Geist Variable interface type plus JetBrains Mono technical type
+- Manrope Variable interface type, Noto Sans Thai Variable Thai fallback, and JetBrains Mono technical type
 - Button intent, responsive sizes, icon rhythm, pending, and disabled states
 - TextField label/control/help/error anatomy plus slots, invalid, read-only, and disabled states
 - Select trigger alignment, descriptive options, stable check indicator, open state, and viewport bounds
@@ -39,7 +39,7 @@ The acceptance surface is `/specimen`.
 ## Automated evidence
 
 - package tests: 16 theme + 17 UI
-- browser matrix: 80 passed + 4 intentional forced-colors skips across Chromium, Firefox, and WebKit on desktop/mobile
+- current browser matrix: 122 passed + 4 intentional forced-colors skips across Chromium, Firefox, and WebKit on desktop/mobile
 - component specimen checks:
   - no horizontal overflow at desktop, 390px, or 320px
   - 16px/44px narrow-screen input geometry
@@ -49,7 +49,8 @@ The acceptance surface is `/specimen`.
   - Select opens, exposes descriptive options, passes axe while open, closes with Escape, and restores focus
   - Dialog receives useful initial focus, passes axe when settled, closes with Escape, and restores trigger focus
   - long Dialog body scrolls independently while footer actions remain visible
-  - dark mode passes axe after color transitions settle
+  - dark is the application/specimen default; the light-preview round trip and restored dark mode both remain testable
+  - Manrope and Noto Sans Thai font faces load, and the Thai specimen renders through the declared application stack
   - mobile index targets remain at least 44px tall
 - the existing Chromium, Firefox, and WebKit desktop/mobile matrix continues to cover SSR, hydration, native forms, focus containment, forced colors, reduced motion, and primary-surface axe checks
 
@@ -61,4 +62,4 @@ The final independent UI review returned **minor fixes with no blockers**. Its t
 
 ## Acceptance boundary
 
-This gate does not promote a whole-surface visual direction. Settings, Theme Editor, and Docs should be recomposed only after Mahiro accepts the component specimen. Round 1 A/B/C remains rejected evidence.
+This gate does not promote a whole-surface visual direction. Mahiro later accepted the bounded component/color direction and chose a docs-first strategy: the Docs App may use app-owned UI, while this specimen remains package evidence. Round 1 A/B/C remains rejected evidence.

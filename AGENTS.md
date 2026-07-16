@@ -2,7 +2,7 @@
 
 ## Current status
 
-This repository is a private design-system prototype. Base UI 1.6.0 won the frozen foundation bake-off; the active visual gate is the owned color system and Button matrix. Publication readiness remains undecided.
+This repository is a private design-system prototype. Base UI 1.6.0 won the frozen foundation bake-off and the component/color proof passed its bounded gate. The active product direction is now **Docs App first, package extraction later**; publication readiness remains undecided.
 
 ## Product contract
 
@@ -33,6 +33,18 @@ This repository is a private design-system prototype. Base UI 1.6.0 won the froz
 - Adapt reference anatomy through the owned API and theme contract. Do not copy reference trade dress, raw props, framework structure, or one product's fixed palette.
 - Whole-surface layout variety cannot compensate for weak component anatomy, font use, spacing, or state polish.
 
+## Docs App V1 direction
+
+- `docs/docs-app-v1-brief.md` is the active frontend-design brief.
+- Mahiro rejected the first Phase A `/` composition after automated and independent review gates passed. `docs/references/docs-app-layout-reference-audit.md` is the active layout correction from live Shadcn, Fumadocs, and Intent UI inspection. Do not locally polish or restore the rejected multi-chapter composition; rebuild around one dominant executable Theme → UI → Recipe system sheet, a compact system directory, and a restrained handoff.
+- Mahiro also rejected the subsequent light candidate and explicitly selected dark-first Intent UI-informed rails/density, restrained Mac-product polish, Manrope + Noto Sans Thai application typography, and one root-owned header/footer across all routes. Preserve that shared-shell requirement; route-local headers are subordinate context only. This direction is still pending foreground acceptance.
+- Overhaul `apps/docs` as one app-owned product: `/` is its front door and `/docs` is its working documentation surface. Do not create a separate landing app without new deployment/product evidence.
+- The Docs shell, landing composition, navigation, local controls, and visual expression do not need to use `@mahirocoko/ui`. Render package components only where they are truthful examples or Lab evidence.
+- Freeze package expansion while the Docs App reveals real reuse pressure. Extract later only when repeated ownership, complete behavior/states, and a named non-Docs consumer are proven.
+- Preserve current proof URLs and behavior. Treat `/specimen`, `/theme-editor`, `/contract-lab`, `/workspace/settings`, and `/visual/*` as Lab/evidence surfaces rather than the product's accepted visual baseline.
+- Keep Fumadocs Core/MDX for content/search/IA capability, not Fumadocs UI trade dress.
+- Another active conversation owns the untracked `docs/references/visual-language-atlas/`. Do not edit, delete, stage, or commit it from this lane. Its reviewed output may inform the Docs App; it does not automatically become package doctrine.
+
 ## Initial API rules
 
 - Native boolean names: `disabled`, `required`, `readOnly`.
@@ -46,10 +58,12 @@ This repository is a private design-system prototype. Base UI 1.6.0 won the froz
 ## Theme rules
 
 - Typed JSON overrides are canonical; TypeScript and CSS are deterministic projections.
-- Canonical primary/neutral/success/info/warning/danger seeds derive separate light/dark base, hover, active, on-color, subtle default/hover/active, on-subtle, border, and surface-text roles. Preserve eligible authored brightness; solve only the pairs that miss their declared threshold. Do not expose copied numbered palettes as the consumer contract.
+- Detailed `overrides.semantic.light` and `.dark` maps are the authoritative mode-color layer. Authored values must compile/export unchanged even when contrast fails; diagnostics report only. Seeds derive fallback values for missing roles or explicit editor regeneration and must never silently replace authored mode colors. Do not expose copied numbered palettes as the consumer contract.
 - Density derives from base control height with comfortable/compact presets.
-- Minimal editor covers curated Primary/Neutral families, Advanced Hex for all canonical seeds, font family/base size, radius/control height, and Button/Field component tokens. Do not expand family count or turn it into a public Button hue matrix without a named use case and the full role gate.
-- Semantic values derive from Global values and support explicit advanced overrides.
+- Theme Editor exposes grouped detailed colors for both modes, authored/fallback source, explicit fallback actions, curated fallback Primary/Neutral families, seed hex, font/base geometry, and Button/Field tokens. Do not expand family count or turn it into a public Button hue matrix without a named use case and the full role gate.
+- Missing semantic values derive from Global seeds; authored semantic values do not.
+- UI alias variables must bind both `:root` and explicit `[data-mahiro-theme]` roots. Theme Editor applies candidate values only inside its preview root so inaccessible user colors cannot hide the authoring controls.
+- Shared header Light/Dark mode is app-owned, keyboard accessible, persisted under `mahirocoko.ui.mode`, and bootstrapped before paint. Component Specimen and archived candidate themes stay scoped; Dialog portals remain inside the nearest explicit theme root so overlay appearance follows the owning proof surface rather than the app shell.
 - Contrast failures must be visible; never silently emit inaccessible themes.
 
 ## Workflow

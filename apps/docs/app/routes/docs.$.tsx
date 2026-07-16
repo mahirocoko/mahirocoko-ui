@@ -1,6 +1,5 @@
 import browserCollections from 'collections/browser'
 import { useFumadocsLoader } from 'fumadocs-core/source/client'
-import { Link } from 'react-router'
 import { mdxComponents } from '@/components/mdx'
 import { PageTree } from '@/components/page-tree'
 import { source } from '@/lib/source'
@@ -61,10 +60,14 @@ export default function DocsRoute({ loaderData }: Route.ComponentProps) {
   return (
     <div className="docs-shell">
       <aside className="docs-nav">
-        <Link className="docs-nav-header" to="/">
-          mahirocoko/ui
-        </Link>
-        <PageTree tree={pageTree} />
+        <p className="docs-nav-header">Documentation</p>
+        <div className="docs-nav-desktop">
+          <PageTree tree={pageTree} />
+        </div>
+        <details className="docs-nav-mobile">
+          <summary>Browse documentation</summary>
+          <PageTree tree={pageTree} />
+        </details>
       </aside>
       <main>{content.useContent(path)}</main>
     </div>

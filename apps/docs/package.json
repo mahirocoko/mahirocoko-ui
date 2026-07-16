@@ -13,6 +13,8 @@
   "dependencies": {
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/jetbrains-mono": "catalog:",
+    "@fontsource-variable/manrope": "catalog:",
+    "@fontsource-variable/noto-sans-thai": "catalog:",
     "@mahirocoko/theme": "workspace:*",
     "@mahirocoko/ui": "workspace:*",
     "@mahirocoko/recipe-workspace-settings": "workspace:*",

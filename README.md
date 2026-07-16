@@ -23,4 +23,12 @@ Mahiro rejected the first A/B/C visual round because its component anatomy, typo
 
 Reference provenance and the measurable gate are documented in [`docs/references/intentui-fumadocs-quality-bar.md`](docs/references/intentui-fumadocs-quality-bar.md). Visual direction remains intentionally undecided until Mahiro accepts the component system.
 
-The bounded color extension separates Button meaning from emphasis, preserves eligible seed brightness, derives paired solid/subtle/text roles, and gives Theme Editor curated Primary/Neutral families plus Advanced Hex. See [`docs/decisions/002-color-system-and-button-matrix.md`](docs/decisions/002-color-system-and-button-matrix.md) and [`docs/verification/color-button-matrix.md`](docs/verification/color-button-matrix.md).
+The bounded color extension separates Button meaning from emphasis and now treats detailed light/dark semantic maps as authored source. Seeds generate fallback values only for missing roles; diagnostics report contrast failures without silently rewriting selected colors. Theme Editor exposes both mode palettes plus explicit fallback regeneration. See [`docs/decisions/002-color-system-and-button-matrix.md`](docs/decisions/002-color-system-and-button-matrix.md) and [`docs/verification/color-button-matrix.md`](docs/verification/color-button-matrix.md).
+
+## Current product direction
+
+Mahiro approved a docs-first path: build `apps/docs` into a coherent app-owned product before expanding the package further. `/` will become the Docs App front door, `/docs` its sustained working surface, and the current specimen/editor/settings routes remain Lab evidence. The shell and landing do not need to dogfood `@mahirocoko/ui`; repeated patterns may be extracted only after real reuse pressure appears.
+
+The shared header now owns a persisted Light/Dark switch for the Docs App shell. Theme Editor previews, Component Specimen mode, and archived visual candidates remain scoped evidence surfaces, so changing the app mode never rewrites or visually contaminates the theme being inspected.
+
+The implementation brief is [`docs/docs-app-v1-brief.md`](docs/docs-app-v1-brief.md). The separately owned visual-language Atlas remains a pilot input rather than a final style selection or automatic package rule.

@@ -1,21 +1,31 @@
 import { compileInlineStyleObject } from '@mahirocoko/theme'
-import { DEFAULT_THEME, UI_COMPONENT_THEMES } from '@mahirocoko/ui'
+import { UI_COMPONENT_THEMES } from '@mahirocoko/ui'
 import type { CSSProperties } from 'react'
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import { SiteFooter, SiteHeader } from '@/components/site/site-chrome'
+import { APP_THEME, APP_THEME_STORAGE_KEY } from '@/lib/app-theme'
 import type { Route } from './+types/root'
 import './app.css'
 
-const initialThemeStyle = compileInlineStyleObject(DEFAULT_THEME, {
-  mode: 'light',
+const initialThemeStyle = compileInlineStyleObject(APP_THEME, {
+  mode: 'dark',
   density: 'comfortable',
   components: UI_COMPONENT_THEMES,
 }) as CSSProperties
 
+const lightThemeStyle = compileInlineStyleObject(APP_THEME, {
+  mode: 'light',
+  density: 'comfortable',
+  components: UI_COMPONENT_THEMES,
+})
+
+const themeBootScript = `(()=>{try{if(localStorage.getItem(${JSON.stringify(APP_THEME_STORAGE_KEY)})!=="light")return;const root=document.documentElement;root.dataset.mahiroMode="light";const values=${JSON.stringify(lightThemeStyle)};for(const [name,value] of Object.entries(values))root.style.setProperty(name,value)}catch{}})()`
+
 export const meta: Route.MetaFunction = () => [
-  { title: 'mahirocoko/ui · foundation lab' },
+  { title: 'mahirocoko/ui · private React system' },
   {
     name: 'description',
-    content: 'Foundation, theme, and interaction evidence for mahirocoko/ui.',
+    content: 'Documentation, theme resolution, and interaction evidence for mahirocoko/ui.',
   },
 ]
 
@@ -27,8 +37,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      data-mahiro-theme={DEFAULT_THEME.id}
-      data-mahiro-mode="light"
+      suppressHydrationWarning
+      data-mahiro-theme={APP_THEME.id}
+      data-mahiro-mode="dark"
       data-mahiro-density="comfortable"
       style={initialThemeStyle}
     >
@@ -37,9 +48,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body>
-        {children}
+        <SiteHeader />
+        <div className="site-route-content">{children}</div>
+        <SiteFooter />
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -60,9 +74,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <main className="error-page">
       <p className="eyebrow">Error {status}</p>
-      <h1>Unable to render this evidence route.</h1>
+      <h1>Unable to render this page.</h1>
       <p>{message}</p>
-      <a href="/">Return to the foundation index</a>
+      <a href="/">Return to mahirocoko/ui</a>
     </main>
   )
 }

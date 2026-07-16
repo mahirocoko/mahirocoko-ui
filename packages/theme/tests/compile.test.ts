@@ -7,6 +7,7 @@ import {
   compileThemeTypeScript,
   deriveDensityTokens,
   deriveSemanticTokens,
+  resolveSemanticTokens,
 } from '../src/compile.js'
 import { componentRegistry, themeFixture } from './fixture.js'
 
@@ -61,6 +62,51 @@ describe('theme compilation', () => {
     expect(semantic.colorWarning).toBe('#FEB255')
     expect(semantic.colorDangerText).toBe('#D52B3F')
     expect(semantic.colorOnDangerSubtle).toBe('#A60019')
+  })
+
+  it('keeps authored mode colors authoritative and derives only missing tokens', () => {
+    const theme = {
+      ...themeFixture,
+      overrides: {
+        semantic: {
+          light: {
+            colorPrimary: '#112233' as const,
+            colorBackground: '#FAFAFA' as const,
+          },
+          dark: {
+            colorPrimary: '#445566' as const,
+          },
+        },
+      },
+    }
+
+    const generatedLight = deriveSemanticTokens(theme.seed, 'light')
+    const light = resolveSemanticTokens(theme, 'light')
+    const dark = resolveSemanticTokens(theme, 'dark')
+
+    expect(light.colorPrimary).toBe('#112233')
+    expect(light.colorBackground).toBe('#FAFAFA')
+    expect(light.colorSurface).toBe(generatedLight.colorSurface)
+    expect(dark.colorPrimary).toBe('#445566')
+    expect(theme.overrides.semantic.light.colorPrimary).toBe('#112233')
+  })
+
+  it('preserves authored colors through CSS and TypeScript projection', () => {
+    const theme = {
+      ...themeFixture,
+      overrides: {
+        semantic: {
+          dark: {
+            colorPrimary: '#246BFD' as const,
+            colorOnPrimary: '#FFFFFF' as const,
+          },
+        },
+      },
+    }
+
+    expect(compileThemeCss(theme)).toContain('--mh-semantic-color-primary: #246BFD;')
+    expect(compileThemeTypeScript(theme)).toContain('"colorPrimary": "#246BFD"')
+    expect(theme.overrides.semantic.dark.colorPrimary).toBe('#246BFD')
   })
 
   it('derives compact density from the same base control height', () => {

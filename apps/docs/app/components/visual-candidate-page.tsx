@@ -22,6 +22,7 @@ interface VisualCandidatePageProps {
 
 export function VisualCandidatePage({ candidate }: VisualCandidatePageProps) {
   const runtimeRef = useRef<ThemeRuntimeHandle | null>(null)
+  const themeRootRef = useRef<HTMLDivElement | null>(null)
   const [workspaceName, setWorkspaceName] = useState('Mahiro Studio')
   const [region, setRegion] = useState('asia-bangkok')
   const [language, setLanguage] = useState('th')
@@ -36,7 +37,9 @@ export function VisualCandidatePage({ candidate }: VisualCandidatePageProps) {
   )
 
   useEffect(() => {
-    runtimeRef.current = applyThemeToElement(document.documentElement, candidate.theme, {
+    const themeRoot = themeRootRef.current
+    if (!themeRoot) return
+    runtimeRef.current = applyThemeToElement(themeRoot, candidate.theme, {
       mode: candidate.mode,
       density: candidate.density,
       components: UI_COMPONENT_THEMES,
@@ -48,11 +51,15 @@ export function VisualCandidatePage({ candidate }: VisualCandidatePageProps) {
   }, [candidate])
 
   return (
-    <div className={`visual-candidate visual-candidate-${candidate.id}`}>
-      <header className="visual-topbar">
-        <Link className="visual-brand" to="/">
-          mahirocoko/ui
-        </Link>
+    <div
+      className={`visual-candidate visual-candidate-${candidate.id}`}
+      data-mahiro-theme={candidate.theme.id}
+      data-mahiro-mode={candidate.mode}
+      data-mahiro-density={candidate.density}
+      ref={themeRootRef}
+    >
+      <section className="visual-topbar" aria-label="Visual candidate navigation">
+        <span className="visual-context">Visual archive</span>
         <nav aria-label="Visual candidate switcher">
           {(Object.values(VISUAL_CANDIDATES) as VisualCandidateConfig[]).map((item) => (
             <Link
@@ -65,7 +72,7 @@ export function VisualCandidatePage({ candidate }: VisualCandidatePageProps) {
           ))}
         </nav>
         <span className="visual-candidate-label">{candidate.label}</span>
-      </header>
+      </section>
 
       <div className="visual-workbench">
         <aside className="visual-sidebar">
