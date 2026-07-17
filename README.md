@@ -13,6 +13,8 @@ This repository is building a private component and theme system for Mahiro's Re
 
 No package or recipe is ready for publication yet.
 
+`packages/ui/src` is organized by component domain (`button/`, `text-field/`, `select/`, `dialog/`). Each domain keeps a named implementation such as `button.tsx`, exposes it through `index.ts`, and owns generic folder-local `constants.ts`, `types.ts`, `variants.ts`, `theme.ts`, `classes.ts`, and `styles.css` as needed. Runtime constants remain separate from declarations, object contracts use `I`-prefixed interfaces, and Button's public variant unions derive from CVA `VariantProps`. Structural glyphs import the pinned Lucide defaults directly; the package does not maintain custom SVG icon components, a generic Icon wrapper, or a public icon API. Only proven cross-component infrastructure lives under `shared/`, `field/`, or `theme/`; root `index.ts` and `styles.css` remain package aggregators.
+
 ## Foundation result
 
 The equal-contract bake-off selected Base UI 1.6.0. See [`docs/decisions/001-foundation-bakeoff.md`](docs/decisions/001-foundation-bakeoff.md).
@@ -24,6 +26,8 @@ Mahiro rejected the first A/B/C visual round because its component anatomy, typo
 Reference provenance and the measurable gate are documented in [`docs/references/intentui-fumadocs-quality-bar.md`](docs/references/intentui-fumadocs-quality-bar.md). Visual direction remains intentionally undecided until Mahiro accepts the component system.
 
 The bounded color extension separates Button meaning from emphasis and now treats detailed light/dark semantic maps as authored source. Seeds generate fallback values only for missing roles; diagnostics report contrast failures without silently rewriting selected colors. Theme Editor exposes both mode palettes plus explicit fallback regeneration. See [`docs/decisions/002-color-system-and-button-matrix.md`](docs/decisions/002-color-system-and-button-matrix.md) and [`docs/verification/color-button-matrix.md`](docs/verification/color-button-matrix.md).
+
+Finite Button presentation axes are implemented as owner-local CVA variants backed by Tailwind CSS 4, and the public color/variant/size unions derive from CVA `VariantProps`. Package components compose caller classes through `cn` (`clsx` + `tailwind-merge`), while stable `.mk-*` slots and normalized `data-*` state hooks remain explicit package contracts. Component geometry, token fan-out, interaction states, portal geometry, motion, and capability rules now live primarily in owner-local Tailwind variants; compiled CSS retains global token aliases and the spinner keyframe. Consumers receive compiled CSS and do not need to scan package source.
 
 ## Current product direction
 

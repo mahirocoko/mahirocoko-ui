@@ -1,12 +1,18 @@
 import { Field } from '@base-ui/react/field'
 import { Input } from '@base-ui/react/input'
+import { CircleAlert } from 'lucide-react'
 import { type FocusEvent, type Ref, useState } from 'react'
-import { joinClasses } from './classes'
-import type { TextFieldComponent, TextFieldProps } from './contracts'
-import { AlertIcon } from './icons'
-import { UI_CLASS_RECIPES } from './recipes'
+import {
+  controlFrameVariants,
+  FIELD_SLOT_VARIANTS,
+  fieldDescriptionVariants,
+  fieldLabelVariants,
+} from '../field/variants'
+import { cn } from '../shared/cn'
+import type { ITextFieldProps, TextFieldComponent } from './types'
+import { TEXT_FIELD_SLOT_VARIANTS } from './variants'
 
-export const TextField: TextFieldComponent = function TextField({
+const TextField: TextFieldComponent = ({
   label,
   description,
   errorMessage,
@@ -27,7 +33,7 @@ export const TextField: TextFieldComponent = function TextField({
   invalid,
   className,
   ref,
-}: TextFieldProps) {
+}: ITextFieldProps) => {
   const [focusVisible, setFocusVisible] = useState(false)
   const handleFocus = (event: FocusEvent<HTMLInputElement>) => {
     setFocusVisible(event.currentTarget.matches(':focus-visible'))
@@ -38,22 +44,30 @@ export const TextField: TextFieldComponent = function TextField({
       name={name}
       disabled={disabled}
       invalid={invalid}
-      className={joinClasses(UI_CLASS_RECIPES.field.root, className)}
+      className={cn(FIELD_SLOT_VARIANTS.root, className)}
       data-invalid={invalid ? '' : undefined}
       data-readonly={readOnly ? '' : undefined}
       data-required={required ? '' : undefined}
     >
-      <Field.Label className={UI_CLASS_RECIPES.field.label}>{label}</Field.Label>
+      <Field.Label className={fieldLabelVariants({ required, disabled })}>{label}</Field.Label>
       <div
-        className={UI_CLASS_RECIPES.field.inputFrame}
+        className={cn(
+          TEXT_FIELD_SLOT_VARIANTS.inputFrame,
+          controlFrameVariants({
+            disabled,
+            readOnly,
+            invalid,
+            focused: focusVisible,
+          }),
+        )}
         data-invalid={invalid ? '' : undefined}
         data-focus-visible={focusVisible ? '' : undefined}
         data-readonly={readOnly ? '' : undefined}
       >
-        {leading ? <span className={UI_CLASS_RECIPES.field.leading}>{leading}</span> : null}
+        {leading ? <span className={TEXT_FIELD_SLOT_VARIANTS.leading}>{leading}</span> : null}
         <Input
           ref={ref as Ref<HTMLElement>}
-          className={UI_CLASS_RECIPES.field.input}
+          className={TEXT_FIELD_SLOT_VARIANTS.input}
           form={form}
           type={type}
           value={value}
@@ -69,19 +83,21 @@ export const TextField: TextFieldComponent = function TextField({
           onFocus={handleFocus}
           onBlur={() => setFocusVisible(false)}
         />
-        {trailing ? <span className={UI_CLASS_RECIPES.field.trailing}>{trailing}</span> : null}
+        {trailing ? <span className={TEXT_FIELD_SLOT_VARIANTS.trailing}>{trailing}</span> : null}
       </div>
       {description ? (
-        <Field.Description className={UI_CLASS_RECIPES.field.description}>
+        <Field.Description className={fieldDescriptionVariants({ disabled })}>
           {description}
         </Field.Description>
       ) : null}
       {errorMessage ? (
-        <Field.Error match={invalid ? true : undefined} className={UI_CLASS_RECIPES.field.error}>
-          <AlertIcon className="mk-field-error-icon" />
+        <Field.Error match={invalid ? true : undefined} className={FIELD_SLOT_VARIANTS.error}>
+          <CircleAlert aria-hidden className={FIELD_SLOT_VARIANTS.errorIcon} />
           <span>{errorMessage}</span>
         </Field.Error>
       ) : null}
     </Field.Root>
   )
 }
+
+export { TextField }

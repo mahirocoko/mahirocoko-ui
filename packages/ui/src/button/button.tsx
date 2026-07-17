@@ -1,16 +1,16 @@
 import { Button as BaseButton } from '@base-ui/react/button'
+import { LoaderCircle } from 'lucide-react'
 import type { ComponentPropsWithoutRef, Ref } from 'react'
-import { joinClasses } from './classes'
-import type { ButtonComponent, ButtonProps } from './contracts'
-import { SpinnerIcon } from './icons'
-import { UI_CLASS_RECIPES } from './recipes'
+import { cn } from '../shared/cn'
+import type { ButtonComponent, IButtonProps } from './types'
+import { BUTTON_SLOT_VARIANTS, buttonVariants } from './variants'
 
 type PrimitiveButtonProps = ComponentPropsWithoutRef<typeof BaseButton>
-type InternalButtonProps = ButtonProps &
-  Omit<PrimitiveButtonProps, keyof ButtonProps | 'children' | 'className' | 'ref'>
+type InternalButtonProps = IButtonProps &
+  Omit<PrimitiveButtonProps, keyof IButtonProps | 'children' | 'className' | 'ref'>
 type PrimitiveFocusEvent = Parameters<NonNullable<PrimitiveButtonProps['onFocus']>>[0]
 
-function ButtonImplementation({
+const ButtonImplementation = ({
   children,
   color = 'neutral',
   variant = 'outlined',
@@ -28,7 +28,7 @@ function ButtonImplementation({
   ref,
   onClick,
   ...primitiveProps
-}: InternalButtonProps) {
+}: InternalButtonProps) => {
   const primitiveOnFocus = primitiveProps.onFocus
   const primitiveOnBlur = primitiveProps.onBlur
   const mergedOnClick = onClick as ((event: unknown) => void) | undefined
@@ -59,13 +59,7 @@ function ButtonImplementation({
       data-color={color}
       data-size={size}
       data-variant={variant}
-      className={joinClasses(
-        UI_CLASS_RECIPES.button.root,
-        UI_CLASS_RECIPES.button.color[color],
-        UI_CLASS_RECIPES.button.variant[variant],
-        UI_CLASS_RECIPES.button.size[size],
-        className,
-      )}
+      className={cn(buttonVariants({ color, variant, size }), className)}
       onFocus={handleFocus}
       onBlur={handleBlur}
       onClick={(event) => {
@@ -80,18 +74,20 @@ function ButtonImplementation({
     >
       {pending ? (
         <>
-          <SpinnerIcon className="mk-button-spinner" />
-          <span className="mk-button-label">{pendingLabel}</span>
+          <LoaderCircle aria-hidden className={BUTTON_SLOT_VARIANTS.spinner} />
+          <span className={BUTTON_SLOT_VARIANTS.label}>{pendingLabel}</span>
         </>
       ) : (
         <>
-          {leading ? <span className="mk-button-leading">{leading}</span> : null}
-          <span className="mk-button-label">{children}</span>
-          {trailing ? <span className="mk-button-trailing">{trailing}</span> : null}
+          {leading ? <span className={BUTTON_SLOT_VARIANTS.leading}>{leading}</span> : null}
+          <span className={BUTTON_SLOT_VARIANTS.label}>{children}</span>
+          {trailing ? <span className={BUTTON_SLOT_VARIANTS.trailing}>{trailing}</span> : null}
         </>
       )}
     </BaseButton>
   )
 }
 
-export const Button = ButtonImplementation as ButtonComponent
+const Button = ButtonImplementation as ButtonComponent
+
+export { Button }

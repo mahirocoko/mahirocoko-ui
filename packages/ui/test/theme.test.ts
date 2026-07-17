@@ -4,7 +4,7 @@ import { DEFAULT_THEME, UI_COMPONENT_THEMES } from '../src'
 
 describe('default semantic mode palettes', () => {
   it('rebinds UI aliases for explicitly scoped theme roots', async () => {
-    const stylesheet = await readFile(resolve(process.cwd(), 'src/theme.css'), 'utf8')
+    const stylesheet = await readFile(resolve(process.cwd(), 'src/theme/styles.css'), 'utf8')
 
     expect(stylesheet).toMatch(/^:root,\n\[data-mahiro-theme\] \{/)
   })

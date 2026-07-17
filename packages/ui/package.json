@@ -25,7 +25,11 @@
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
-    "@mahirocoko/theme": "workspace:*"
+    "@mahirocoko/theme": "workspace:*",
+    "class-variance-authority": "catalog:",
+    "clsx": "catalog:",
+    "lucide-react": "catalog:",
+    "tailwind-merge": "catalog:"
   },
   "peerDependencies": {
     "react": "19.2.7",

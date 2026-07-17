@@ -1,12 +1,18 @@
 import { Field } from '@base-ui/react/field'
 import { Select as BaseSelect } from '@base-ui/react/select'
+import { Check, ChevronDown } from 'lucide-react'
 import { type FocusEvent, useState } from 'react'
-import { joinClasses } from './classes'
-import type { SelectComponent, SelectProps } from './contracts'
-import { CheckIcon, ChevronDownIcon } from './icons'
-import { UI_CLASS_RECIPES } from './recipes'
+import {
+  controlFrameVariants,
+  FIELD_SLOT_VARIANTS,
+  fieldDescriptionVariants,
+  fieldLabelVariants,
+} from '../field/variants'
+import { cn } from '../shared/cn'
+import type { ISelectProps, SelectComponent } from './types'
+import { SELECT_SLOT_VARIANTS, selectIconVariants, selectTriggerVariants } from './variants'
 
-export const Select: SelectComponent = function Select({
+const Select: SelectComponent = ({
   options,
   label,
   description,
@@ -26,7 +32,7 @@ export const Select: SelectComponent = function Select({
   invalid,
   className,
   ref,
-}: SelectProps) {
+}: ISelectProps) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const [focusVisible, setFocusVisible] = useState(false)
   const currentOpen = open ?? uncontrolledOpen
@@ -40,12 +46,12 @@ export const Select: SelectComponent = function Select({
     <Field.Root
       disabled={disabled}
       invalid={invalid}
-      className={joinClasses(UI_CLASS_RECIPES.field.root, className)}
+      className={cn(FIELD_SLOT_VARIANTS.root, className)}
       data-invalid={invalid ? '' : undefined}
       data-readonly={readOnly ? '' : undefined}
       data-required={required ? '' : undefined}
     >
-      <Field.Label className={UI_CLASS_RECIPES.field.label}>{label}</Field.Label>
+      <Field.Label className={fieldLabelVariants({ required, disabled })}>{label}</Field.Label>
       <BaseSelect.Root
         items={items}
         name={name}
@@ -68,7 +74,15 @@ export const Select: SelectComponent = function Select({
       >
         <BaseSelect.Trigger
           ref={ref}
-          className={UI_CLASS_RECIPES.select.trigger}
+          className={cn(
+            selectTriggerVariants({ disabled: Boolean(disabled) }),
+            controlFrameVariants({
+              disabled,
+              readOnly,
+              invalid,
+              focused: focusVisible || currentOpen,
+            }),
+          )}
           data-open={currentOpen ? '' : undefined}
           data-invalid={invalid ? '' : undefined}
           data-readonly={readOnly ? '' : undefined}
@@ -78,37 +92,39 @@ export const Select: SelectComponent = function Select({
           onBlur={() => setFocusVisible(false)}
         >
           <BaseSelect.Value placeholder={placeholder} />
-          <BaseSelect.Icon className="mk-select-icon">
-            <ChevronDownIcon />
+          <BaseSelect.Icon className={selectIconVariants({ open: currentOpen })}>
+            <ChevronDown aria-hidden />
           </BaseSelect.Icon>
         </BaseSelect.Trigger>
         <BaseSelect.Positioner
-          className="mk-select-positioner"
+          className={SELECT_SLOT_VARIANTS.positioner}
           role="region"
           aria-label="Select options"
           sideOffset={6}
           alignItemWithTrigger={false}
         >
-          <BaseSelect.Popup className={UI_CLASS_RECIPES.select.popover}>
-            <BaseSelect.List className={UI_CLASS_RECIPES.select.list}>
+          <BaseSelect.Popup className={SELECT_SLOT_VARIANTS.popover}>
+            <BaseSelect.List className={SELECT_SLOT_VARIANTS.list}>
               {options.map((option) => (
                 <BaseSelect.Item
                   key={option.value}
                   value={option.value}
                   label={option.label}
                   disabled={option.disabled}
-                  className={UI_CLASS_RECIPES.select.option}
+                  className={SELECT_SLOT_VARIANTS.option}
                 >
-                  <span className="mk-select-option-copy">
-                    <BaseSelect.ItemText className="mk-select-option-label">
+                  <span className={SELECT_SLOT_VARIANTS.optionCopy}>
+                    <BaseSelect.ItemText className={SELECT_SLOT_VARIANTS.optionLabel}>
                       {option.label}
                     </BaseSelect.ItemText>
                     {option.description ? (
-                      <span className="mk-select-option-description">{option.description}</span>
+                      <span className={SELECT_SLOT_VARIANTS.optionDescription}>
+                        {option.description}
+                      </span>
                     ) : null}
                   </span>
-                  <BaseSelect.ItemIndicator className="mk-select-option-indicator">
-                    <CheckIcon />
+                  <BaseSelect.ItemIndicator className={SELECT_SLOT_VARIANTS.optionIndicator}>
+                    <Check aria-hidden />
                   </BaseSelect.ItemIndicator>
                 </BaseSelect.Item>
               ))}
@@ -117,13 +133,13 @@ export const Select: SelectComponent = function Select({
         </BaseSelect.Positioner>
       </BaseSelect.Root>
       {description ? (
-        <Field.Description className={UI_CLASS_RECIPES.field.description}>
+        <Field.Description className={fieldDescriptionVariants({ disabled })}>
           {description}
         </Field.Description>
       ) : null}
       {errorMessage ? (
-        <Field.Error match={invalid ? true : undefined} className={UI_CLASS_RECIPES.field.error}>
-          <span className="mk-field-error-mark" aria-hidden>
+        <Field.Error match={invalid ? true : undefined} className={FIELD_SLOT_VARIANTS.error}>
+          <span className={FIELD_SLOT_VARIANTS.errorMark} aria-hidden>
             !
           </span>
           <span>{errorMessage}</span>
@@ -132,3 +148,5 @@ export const Select: SelectComponent = function Select({
     </Field.Root>
   )
 }
+
+export { Select }

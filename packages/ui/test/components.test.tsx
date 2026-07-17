@@ -21,7 +21,7 @@ describe('Button', () => {
         const button = screen.getByRole('button', { name: `${color} ${variant}` })
         expect(button).toHaveAttribute('data-color', color)
         expect(button).toHaveAttribute('data-variant', variant)
-        expect(button).toHaveClass(`mk-button-${color}`, `mk-button-${variant}`)
+        expect(button).toHaveClass('mk-button')
         unmount()
       }
     }
@@ -70,6 +70,21 @@ describe('Button', () => {
     await user.click(button)
     expect(button).toHaveFocus()
     expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it('lets caller utilities replace the matching internal Button variant utilities', () => {
+    render(
+      <Button className="rounded-none px-8 text-lg sm:px-8 sm:text-lg" size="md" variant="solid">
+        Override variant
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Override variant' })
+    expect(button).toHaveClass('rounded-none', 'px-8', 'text-lg', 'sm:px-8', 'sm:text-lg')
+    expect(button.className).not.toContain('px-[calc(')
+    expect(button.className).not.toContain('text-[15px]')
+    expect(button.className).not.toContain('sm:px-[var(')
+    expect(button.className).not.toContain('sm:text-[14px]')
   })
 })
 

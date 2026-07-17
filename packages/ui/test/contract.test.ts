@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import {
@@ -6,18 +6,23 @@ import {
   BUTTON_SIZES,
   BUTTON_VARIANTS,
   type ButtonComponent,
-  type ButtonProps,
   type DialogComponent,
-  type DialogProps,
+  type IButtonProps,
+  type IDialogProps,
+  type ISelectOption,
+  type ISelectProps,
+  type ITextFieldProps,
+  type IUIComponents,
   type SelectComponent,
-  type SelectOption,
-  type SelectProps,
   type TextFieldComponent,
-  type TextFieldProps,
-  type UIComponents,
 } from '../src'
-import { UI_CLASS_NAMES, UI_DATA_ATTRIBUTES } from '../src/constants'
-import { UI_CLASS_RECIPES } from '../src/recipes'
+import { BUTTON_CLASSES } from '../src/button/classes'
+import { buttonVariants } from '../src/button/variants'
+import { DIALOG_CLASSES } from '../src/dialog/classes'
+import { FIELD_CLASSES } from '../src/field/classes'
+import { SELECT_CLASSES } from '../src/select/classes'
+import { cn } from '../src/shared/cn'
+import { UI_DATA_ATTRIBUTES } from '../src/shared/data-attributes'
 
 const declarationPath = resolve(process.cwd(), 'dist/index.d.mts')
 
@@ -26,7 +31,7 @@ const textField: TextFieldComponent = () => null
 const select: SelectComponent = () => null
 const dialog: DialogComponent = () => null
 
-const components: UIComponents = {
+const components: IUIComponents = {
   Button: button,
   TextField: textField,
   Select: select,
@@ -37,7 +42,7 @@ void components
 
 describe('public contract', () => {
   it('exposes only the frozen prop names', () => {
-    expectTypeOf<keyof ButtonProps>().toEqualTypeOf<
+    expectTypeOf<keyof IButtonProps>().toEqualTypeOf<
       | 'children'
       | 'color'
       | 'variant'
@@ -55,7 +60,7 @@ describe('public contract', () => {
       | 'ref'
       | 'onClick'
     >()
-    expectTypeOf<keyof TextFieldProps>().toEqualTypeOf<
+    expectTypeOf<keyof ITextFieldProps>().toEqualTypeOf<
       | 'label'
       | 'description'
       | 'errorMessage'
@@ -77,7 +82,7 @@ describe('public contract', () => {
       | 'className'
       | 'ref'
     >()
-    expectTypeOf<keyof SelectProps>().toEqualTypeOf<
+    expectTypeOf<keyof ISelectProps>().toEqualTypeOf<
       | 'options'
       | 'label'
       | 'description'
@@ -98,7 +103,7 @@ describe('public contract', () => {
       | 'className'
       | 'ref'
     >()
-    expectTypeOf<keyof DialogProps>().toEqualTypeOf<
+    expectTypeOf<keyof IDialogProps>().toEqualTypeOf<
       | 'trigger'
       | 'title'
       | 'description'
@@ -118,28 +123,28 @@ describe('public contract', () => {
     expect(BUTTON_VARIANTS).toEqual(['solid', 'outlined', 'filled', 'text'])
     expect(BUTTON_SIZES).toEqual(['sm', 'md', 'lg'])
 
-    expectTypeOf<ButtonProps['onClick']>().toEqualTypeOf<(() => void) | undefined>()
-    expectTypeOf<ButtonProps['className']>().toEqualTypeOf<string | undefined>()
+    expectTypeOf<IButtonProps['onClick']>().toEqualTypeOf<(() => void) | undefined>()
+    expectTypeOf<IButtonProps['className']>().toEqualTypeOf<string | undefined>()
   })
 
   it('keeps value and open callbacks normalized', () => {
-    expectTypeOf<TextFieldProps['onValueChange']>().toEqualTypeOf<
+    expectTypeOf<ITextFieldProps['onValueChange']>().toEqualTypeOf<
       ((value: string) => void) | undefined
     >()
-    expectTypeOf<SelectProps['onValueChange']>().toEqualTypeOf<
+    expectTypeOf<ISelectProps['onValueChange']>().toEqualTypeOf<
       ((value: string) => void) | undefined
     >()
-    expectTypeOf<SelectProps['onOpenChange']>().toEqualTypeOf<
+    expectTypeOf<ISelectProps['onOpenChange']>().toEqualTypeOf<
       ((open: boolean) => void) | undefined
     >()
-    expectTypeOf<DialogProps['onOpenChange']>().toEqualTypeOf<
+    expectTypeOf<IDialogProps['onOpenChange']>().toEqualTypeOf<
       ((open: boolean) => void) | undefined
     >()
   })
 
   it('keeps select options data-owned and readonly', () => {
-    expectTypeOf<SelectProps['options']>().toEqualTypeOf<readonly SelectOption[]>()
-    expectTypeOf<SelectOption>().toEqualTypeOf<{
+    expectTypeOf<ISelectProps['options']>().toEqualTypeOf<readonly ISelectOption[]>()
+    expectTypeOf<ISelectOption>().toEqualTypeOf<{
       value: string
       label: string
       description?: string
@@ -150,35 +155,126 @@ describe('public contract', () => {
   it('emits declarations without either candidate foundation', async () => {
     const declaration = await readFile(declarationPath, 'utf8')
 
-    expect(declaration).not.toMatch(/react-aria|@base-ui|ReactAria|BaseUI/i)
+    expect(declaration).toContain('interface IButtonProps')
+    expect(declaration).toContain('interface ITextFieldProps')
+    expect(declaration).toContain('interface ISelectProps')
+    expect(declaration).toContain('interface IDialogProps')
+    expect(declaration).not.toMatch(/interface (Button|TextField|Select|Dialog)Props/)
+    expect(declaration).not.toMatch(/react-aria|@base-ui|lucide-react|ReactAria|BaseUI/i)
     expect(declaration).not.toContain('asChild')
     expect(declaration).not.toContain('render:')
   })
 })
 
 describe('normalized presentation hooks', () => {
+  it('keeps each component implementation inside its owner domain', async () => {
+    const sourceRoot = resolve(process.cwd(), 'src')
+    const rootEntries = await readdir(sourceRoot)
+
+    expect(rootEntries).not.toEqual(
+      expect.arrayContaining(['button.tsx', 'dialog.tsx', 'select.tsx', 'text-field.tsx']),
+    )
+
+    const requiredDomainFiles = {
+      button: [
+        'index.ts',
+        'button.tsx',
+        'constants.ts',
+        'variants.ts',
+        'theme.ts',
+        'types.ts',
+        'styles.css',
+      ],
+      dialog: ['index.ts', 'dialog.tsx', 'types.ts', 'variants.ts'],
+      field: ['classes.ts', 'theme.ts', 'variants.ts'],
+      select: ['index.ts', 'select.tsx', 'types.ts', 'variants.ts'],
+      'text-field': ['index.ts', 'text-field.tsx', 'types.ts', 'variants.ts'],
+      theme: ['index.ts', 'default-theme.ts', 'default-semantic-palettes.ts', 'styles.css'],
+    } as const
+
+    for (const [domain, requiredFiles] of Object.entries(requiredDomainFiles)) {
+      const domainEntries = await readdir(resolve(sourceRoot, domain))
+      expect(domainEntries, domain).toEqual(expect.arrayContaining([...requiredFiles]))
+    }
+
+    const sourceFiles = await readdir(sourceRoot, { recursive: true })
+    expect(sourceFiles.filter((path) => path.endsWith('icons.tsx'))).toEqual([])
+  })
+
+  it('separates runtime constants and derives Button axes from CVA variants', async () => {
+    const sourceRoot = resolve(process.cwd(), 'src/button')
+    const [constantsSource, typesSource, variantsSource] = await Promise.all([
+      readFile(resolve(sourceRoot, 'constants.ts'), 'utf8'),
+      readFile(resolve(sourceRoot, 'types.ts'), 'utf8'),
+      readFile(resolve(sourceRoot, 'variants.ts'), 'utf8'),
+    ])
+
+    expect(constantsSource).toContain('BUTTON_COLORS')
+    expect(constantsSource).toContain('BUTTON_VARIANTS')
+    expect(typesSource).toContain('VariantProps<typeof buttonVariants>')
+    expect(typesSource).not.toMatch(/export const BUTTON_/)
+    expect(variantsSource).toContain('export const buttonVariants = cva(')
+  })
+
+  it('uses the selected Lucide structural icons without an owned icon wrapper', async () => {
+    const sourceRoot = resolve(process.cwd(), 'src')
+    const [buttonSource, textFieldSource, selectSource, dialogSource] = await Promise.all([
+      readFile(resolve(sourceRoot, 'button/button.tsx'), 'utf8'),
+      readFile(resolve(sourceRoot, 'text-field/text-field.tsx'), 'utf8'),
+      readFile(resolve(sourceRoot, 'select/select.tsx'), 'utf8'),
+      readFile(resolve(sourceRoot, 'dialog/dialog.tsx'), 'utf8'),
+    ])
+    const componentSource = [buttonSource, textFieldSource, selectSource, dialogSource].join('\n')
+
+    expect(buttonSource).toContain("import { LoaderCircle } from 'lucide-react'")
+    expect(textFieldSource).toContain("import { CircleAlert } from 'lucide-react'")
+    expect(selectSource).toContain("import { Check, ChevronDown } from 'lucide-react'")
+    expect(dialogSource).toContain("import { X } from 'lucide-react'")
+    expect(componentSource).not.toContain('<svg')
+  })
+
   it('keeps class names and data attributes stable', () => {
-    expect(UI_CLASS_NAMES).toEqual({
-      button: 'mk-button',
-      field: 'mk-field',
-      fieldLabel: 'mk-field-label',
-      fieldDescription: 'mk-field-description',
-      fieldError: 'mk-field-error',
+    expect(BUTTON_CLASSES).toEqual({
+      root: 'mk-button',
+      leading: 'mk-button-leading',
+      trailing: 'mk-button-trailing',
+      spinner: 'mk-button-spinner',
+      label: 'mk-button-label',
+    })
+    expect(FIELD_CLASSES).toEqual({
+      root: 'mk-field',
+      label: 'mk-field-label',
+      description: 'mk-field-description',
+      error: 'mk-field-error',
+      errorIcon: 'mk-field-error-icon',
+      errorMark: 'mk-field-error-mark',
       inputFrame: 'mk-input-frame',
       input: 'mk-input',
-      inputLeading: 'mk-input-leading',
-      inputTrailing: 'mk-input-trailing',
-      selectTrigger: 'mk-select-trigger',
-      selectPopover: 'mk-select-popover',
-      selectList: 'mk-select-list',
-      selectOption: 'mk-select-option',
-      dialogOverlay: 'mk-dialog-overlay',
-      dialogContent: 'mk-dialog-content',
-      dialogHeader: 'mk-dialog-header',
-      dialogTitle: 'mk-dialog-title',
-      dialogDescription: 'mk-dialog-description',
-      dialogBody: 'mk-dialog-body',
-      dialogFooter: 'mk-dialog-footer',
+      leading: 'mk-input-leading',
+      trailing: 'mk-input-trailing',
+    })
+    expect(SELECT_CLASSES).toEqual({
+      trigger: 'mk-select-trigger',
+      icon: 'mk-select-icon',
+      positioner: 'mk-select-positioner',
+      popover: 'mk-select-popover',
+      list: 'mk-select-list',
+      option: 'mk-select-option',
+      optionCopy: 'mk-select-option-copy',
+      optionLabel: 'mk-select-option-label',
+      optionDescription: 'mk-select-option-description',
+      optionIndicator: 'mk-select-option-indicator',
+    })
+    expect(DIALOG_CLASSES).toEqual({
+      overlay: 'mk-dialog-overlay',
+      viewport: 'mk-dialog-viewport',
+      content: 'mk-dialog-content',
+      header: 'mk-dialog-header',
+      title: 'mk-dialog-title',
+      description: 'mk-dialog-description',
+      close: 'mk-dialog-close',
+      body: 'mk-dialog-body',
+      footer: 'mk-dialog-footer',
     })
     expect(UI_DATA_ATTRIBUTES).toEqual({
       disabled: 'data-disabled',
@@ -191,30 +287,57 @@ describe('normalized presentation hooks', () => {
     })
   })
 
-  it('keeps class recipes and state styling deterministic and foundation-neutral', async () => {
-    const serialized = JSON.stringify(UI_CLASS_RECIPES)
-    const stylesheet = await readFile(resolve(process.cwd(), 'src/styles.css'), 'utf8')
+  it('keeps class variants and state styling deterministic and foundation-neutral', async () => {
+    const buttonClassName = buttonVariants({ color: 'primary', variant: 'solid', size: 'md' })
+    const serializedSlots = JSON.stringify({
+      field: FIELD_CLASSES,
+      select: SELECT_CLASSES,
+      dialog: DIALOG_CLASSES,
+    })
+    const stylesRoot = resolve(process.cwd(), 'src')
+    const presentationSources = await Promise.all(
+      [
+        'styles.css',
+        'button/styles.css',
+        'button/variants.ts',
+        'field/variants.ts',
+        'text-field/variants.ts',
+        'select/variants.ts',
+        'dialog/variants.ts',
+      ].map((path) => readFile(resolve(stylesRoot, path), 'utf8')),
+    )
+    const presentationSource = presentationSources.join('\n')
 
-    expect(serialized).toContain('mk-button')
-    expect(serialized).toContain('mk-select-option')
-    expect(stylesheet).toContain('--mk-')
-    expect(stylesheet).toContain('--ds-')
-    expect(stylesheet).toContain('[data-focus-visible]')
-    expect(stylesheet).toContain('[data-highlighted]')
-    expect(serialized).not.toMatch(/react-aria|base-ui/i)
-    expect(stylesheet).not.toMatch(/react-aria|base-ui/i)
-    expect(serialized).toBe(JSON.stringify(UI_CLASS_RECIPES))
+    expect(buttonClassName).toContain('mk-button')
+    expect(buttonClassName).toContain('bg-[var(--mk-button-tone)]')
+    expect(buttonClassName).toContain('[--mk-button-tone:var(--mh-semantic-color-primary)]')
+    expect(buttonClassName).toContain('[line-height:20px]')
+    expect(serializedSlots).toContain('mk-select-option')
+    expect(presentationSource).toContain('--mk-')
+    expect(presentationSource).toContain('--ds-')
+    expect(presentationSource).toContain('data-focus-visible')
+    expect(presentationSource).toContain('data-[highlighted]')
+    expect(buttonClassName).not.toMatch(/react-aria|base-ui/i)
+    expect(serializedSlots).not.toMatch(/react-aria|base-ui/i)
+    expect(presentationSource).not.toMatch(/react-aria|base-ui/i)
+    expect(buttonClassName).toBe(buttonVariants({ color: 'primary', variant: 'solid', size: 'md' }))
+  })
+
+  it('merges conflicting Tailwind utilities with the last caller winning', () => {
+    expect(cn('px-2 rounded-lg text-sm', false, 'px-8 rounded-none text-lg')).toBe(
+      'px-8 rounded-none text-lg',
+    )
   })
 })
 
 // @ts-expect-error The label slot is required.
-const textFieldWithoutLabel: TextFieldProps = {}
+const textFieldWithoutLabel: ITextFieldProps = {}
 // @ts-expect-error Select options cannot be JSX item collections.
-const selectWithChildren: SelectProps = { label: 'Label', options: [], children: null }
+const selectWithChildren: ISelectProps = { label: 'Label', options: [], children: null }
 // @ts-expect-error Foundation-specific polymorphism is outside v0.
-const polymorphicButton: ButtonProps = { children: 'Save', asChild: true }
+const polymorphicButton: IButtonProps = { children: 'Save', asChild: true }
 // @ts-expect-error Button callbacks intentionally expose no upstream event.
-const buttonWithEvent: ButtonProps = { children: 'Save', onClick: (_event) => undefined }
+const buttonWithEvent: IButtonProps = { children: 'Save', onClick: (_event) => undefined }
 
 void textFieldWithoutLabel
 void selectWithChildren

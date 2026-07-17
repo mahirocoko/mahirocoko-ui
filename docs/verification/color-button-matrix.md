@@ -44,13 +44,14 @@ Ignored local artifacts are under `.agent-state/artifacts/color-matrix/`:
   - authored per-mode values override generated values token by token and survive CSS/TypeScript projection unchanged
   - explicit inaccessible semantic values remain visible findings rather than being rewritten
   - eligible vivid light seeds preserve their authored solids while surface and on-subtle text resolve independently
-- UI: 24 tests
+- UI: 29 tests
   - all 12 supported Button cells produce normalized color/variant classes and data hooks
   - public declarations remain Base UI-free
   - pending focus and native form behavior remain intact
   - both default mode maps author every semantic token explicitly, preserve selected solids across modes, and report zero findings
   - scoped theme roots rebind UI aliases so invalid previews cannot recolor the editor shell
   - Dialog portals remain inside the nearest scoped theme root for closed, default-open, and controlled-open lifecycles without creating duplicate document landmarks
+  - Button's CVA variants preserve the color × variant matrix, derive their public axis unions through `VariantProps`, and let `cn` give caller Tailwind utilities deterministic last-wins conflict resolution
 - browser: 122 passed + 4 intentional forced-colors skips
   - Chromium, Firefox, and WebKit desktop/mobile
   - matrix coverage, distinct state variables, axe, dark mode, reduced motion, forced colors where supported, 320px overflow, overlays, SSR, hydration, and forms

@@ -71,6 +71,8 @@ Shared harness corrections were not counted against either candidate.
 - Remove both experimental adapter packages and the temporary contract package after promotion.
 - Keep Base UI types, compound anatomy, `render`, and event-details objects private.
 - Ship compiled component CSS; consumers must not scan package source with Tailwind.
+- Keep finite presentation axes in owner-local CVA/Tailwind `variants.ts`, derive their public unions from `VariantProps`, and merge caller classes through `cn`; reserve handwritten package CSS for global token bindings, keyframes, and capability selectors that remain clearer outside class strings.
+- Keep each selected component as an owner-local source domain containing its implementation, types, presentation hooks, CSS, icons, and theme metadata; package root files only aggregate public JS and compiled CSS.
 - Continue to expose the owned high-level API only.
 - Keep destructive confirmation as a source recipe built on Dialog.
 - Do not treat Fumadocs Base UI usage as a visual precedent.

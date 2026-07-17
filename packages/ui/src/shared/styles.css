@@ -1,0 +1,8 @@
+:root {
+  --mk-control-border-hover: color-mix(in oklab, var(--ds-color-text) 28%, var(--ds-color-border));
+  --mk-control-ring: color-mix(in oklab, var(--ds-color-focus) 22%, transparent);
+  --mk-control-invalid-ring: color-mix(in oklab, var(--ds-color-danger) 20%, transparent);
+  --mk-overlay-bg: color-mix(in oklab, #09090b 58%, transparent);
+  --mk-overlay-shadow: 0 24px 70px rgb(0 0 0 / 20%), 0 2px 8px rgb(0 0 0 / 8%);
+  --mk-floating-shadow: 0 16px 42px rgb(0 0 0 / 14%), 0 2px 8px rgb(0 0 0 / 8%);
+}
