@@ -1,0 +1,42 @@
+---
+title: Components
+description: The documentation contract for the six private mahirocoko/ui component families.
+---
+
+## Component families
+
+`@mahirocoko/ui` currently owns six component families:
+
+- [Button](/docs/components/button) — actions, form submission, and pending feedback
+- [TextField](/docs/components/text-field) — labeled text input with support and validation copy
+- [Select](/docs/components/select) — a labeled, data-owned choice control
+- [Dialog](/docs/components/dialog) — focused modal work with an explicit dismissal policy
+- [Tabs](/docs/components/tabs) — data-owned peer views with complete keyboard selection
+- [Collapsible](/docs/components/collapsible) — optional content with controlled disclosure policy
+
+These pages document the package's owned React contract. The behavior foundation is intentionally private: consumers use the exports below rather than foundation-specific primitives, props, events, or compound anatomy.
+
+## Workspace usage
+
+`@mahirocoko/ui` is a private, unpublished workspace package. Consume it from another project in the same workspace; there is no public installation command.
+
+Import components from the package root and load the stylesheet once at the application entry point:
+
+```tsx
+import { Button, Collapsible, Dialog, Select, Tabs, TextField } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+```
+
+The package declares React and React DOM as peer dependencies. Its styles consume the mahirocoko theme variables and include component defaults.
+
+## Contract conventions
+
+- Controlled values use `value` plus `onValueChange`; uncontrolled values start with `defaultValue`.
+- Controlled open state uses `open` plus `onOpenChange`; uncontrolled open state starts with `defaultOpen`.
+- Validation is caller-owned through `invalid` and `errorMessage`.
+- `className` is a styling escape hatch, not a replacement for component behavior.
+- Refs target the component's primary DOM element.
+
+## Continue
+
+Start with [Button](/docs/components/button), or review the broader [owned component contract](/docs/contract).

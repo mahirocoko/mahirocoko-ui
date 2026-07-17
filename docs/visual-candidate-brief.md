@@ -4,7 +4,7 @@
 
 - Base UI 1.6.0 is the accepted hidden behavior foundation.
 - `@mahirocoko/theme` resolves one typed seed into light/dark semantic roles and component variables.
-- `@mahirocoko/ui` owns Button, TextField, Select, Dialog, component token metadata, and compiled CSS.
+- `@mahirocoko/ui` owns Button, TextField, Select, Dialog, Tabs, Collapsible, component token metadata, and compiled CSS.
 - The current shell is an evidence application, not an accepted visual baseline.
 - The first A/B/C settings comparison was rejected by Mahiro. Its component anatomy, typography, and UI polish were below the minimum bar even where composition differed.
 
@@ -20,7 +20,7 @@ This is a working-surface comparison for a private design-system workbench. It m
 
 - Study current Intent UI and Fumadocs implementation evidence for component anatomy, typography, spacing, focus, validation, overlays, docs rhythm, and responsive behavior.
 - Use those projects as quality references, not as permission to copy their trade dress, APIs, framework structure, or palette.
-- Pass a standalone Button/TextField/Select/Dialog and typography specimen before building another whole-surface comparison.
+- Pass standalone Button/TextField/Select/Dialog/Tabs/Collapsible and typography evidence before building another whole-surface comparison.
 - A polished layout is ineligible while any primitive still reads as a raw demo control or generic Tailwind recipe.
 
 ## Mode and strategy

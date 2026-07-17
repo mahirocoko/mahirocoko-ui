@@ -1,6 +1,8 @@
 export * from './button'
+export * from './collapsible'
 export * from './dialog'
 export * from './select'
 export type { IUIComponents } from './shared/types'
+export * from './tabs'
 export * from './text-field'
 export { DEFAULT_THEME, UI_COMPONENT_THEMES } from './theme'

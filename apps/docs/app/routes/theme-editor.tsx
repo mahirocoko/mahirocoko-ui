@@ -19,7 +19,7 @@ import {
 import { UI_COMPONENT_THEMES } from '@mahirocoko/ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { EvidenceHeader } from '@/components/evidence-header'
-import { APP_FONT_FAMILY, APP_THEME } from '@/lib/app-theme'
+import { APP_FONT_FAMILY, APP_FONT_FAMILY_MONO, APP_THEME } from '@/lib/app-theme'
 import { Button, Select, TextField } from '@/lib/foundation'
 import type { Route } from './+types/theme-editor'
 
@@ -52,7 +52,7 @@ const FONT_VALUES: Record<string, string> = {
   'mahiro-app': APP_FONT_FAMILY,
   system: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   humanist: 'Avenir Next, Avenir, ui-sans-serif, system-ui, sans-serif',
-  mono: '"JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+  mono: APP_FONT_FAMILY_MONO,
 }
 
 interface ColorFamilyOption {

@@ -1,0 +1,66 @@
+---
+title: Collapsible
+description: Controlled or default-open disclosure for optional content, with disabled and find-in-page policies.
+---
+
+## Usage
+
+### Purpose
+
+Use `Collapsible` to reveal optional content without changing route or modal context. The component owns trigger and panel relationships, open state, keyboard activation, and a consistent disclosure indicator.
+
+### Disclosure and states
+
+<ComponentExample example="collapsible-states" />
+
+`discoverable` keeps closed content mounted with the platform's `hidden="until-found"` behavior so browser find-in-page may reveal it. Use that policy only when closed reference content should remain searchable.
+
+### Workspace usage
+
+```tsx
+import { Collapsible } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function AdvancedSettings() {
+  return (
+    <Collapsible trigger="Advanced options" discoverable>
+      <p>Optional settings remain available to browser find-in-page.</p>
+    </Collapsible>
+  )
+}
+```
+
+## Reference
+
+### Public API
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `trigger` | `ReactNode` | required | Visible disclosure label. |
+| `children` | `ReactNode` | required | Panel content. |
+| `open` | `boolean` | — | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
+| `onOpenChange` | `(open: boolean) => void` | — | Called with normalized open state. |
+| `disabled` | `boolean` | `false` | Prevents disclosure changes while retaining semantics. |
+| `discoverable` | `boolean` | `false` | Keeps closed content available to browser find-in-page. |
+| `className` | `string` | — | Classes applied to the root element. |
+| `ref` | `Ref<HTMLDivElement>` | — | Ref to the root element. |
+
+### Behavior and accessibility
+
+- The trigger is a real button with `aria-expanded` and an associated panel.
+- Enter and Space toggle the uncontrolled disclosure.
+- Controlled callers own `open`; uncontrolled callers may provide `defaultOpen`.
+- Disabled disclosures expose disabled semantics and do not change state.
+- The indicator is decorative; the trigger label remains the accessible name.
+- `discoverable` is a content policy, not an animation option.
+
+### Styling and theme
+
+Stable root, trigger, label, indicator, and panel hooks use `mk-collapsible*`. Height and opacity transitions read Base UI's measured panel size and collapse to effectively instant behavior under reduced motion. Semantic surface, border, text, disabled, and focus roles come from the owning theme.
+
+## Related
+
+Previous: [Tabs](/docs/components/tabs) · Next: [Foundation result](/docs/results)
+
+See also [Owned component contract](/docs/contract).

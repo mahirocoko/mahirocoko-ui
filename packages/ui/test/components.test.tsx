@@ -1,12 +1,27 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef, useState } from 'react'
-import { BUTTON_COLORS, BUTTON_VARIANTS, Button, Dialog, Select, TextField } from '../src'
+import {
+  BUTTON_COLORS,
+  BUTTON_VARIANTS,
+  Button,
+  Collapsible,
+  Dialog,
+  Select,
+  Tabs,
+  TextField,
+} from '../src'
 
 const OPTIONS = [
   { value: 'alpha', label: 'Alpha' },
   { value: 'beta', label: 'Beta' },
   { value: 'gamma', label: 'Gamma', disabled: true },
+] as const
+
+const TAB_ITEMS = [
+  { value: 'preview', label: 'Preview', content: <p>Live preview</p> },
+  { value: 'disabled', label: 'Disabled', content: <p>Unavailable</p>, disabled: true },
+  { value: 'code', label: 'Code', content: <pre>Code sample</pre> },
 ] as const
 
 describe('Button', () => {
@@ -196,6 +211,116 @@ describe('Select', () => {
   })
 })
 
+describe('Tabs', () => {
+  it('normalizes an unavailable default and exposes owned state hooks', () => {
+    render(<Tabs label="Example view" items={TAB_ITEMS} defaultValue="disabled" />)
+
+    const preview = screen.getByRole('tab', { name: 'Preview' })
+    expect(preview).toHaveAttribute('aria-selected', 'true')
+    expect(preview).toHaveAttribute('data-selected')
+    expect(preview).toHaveClass('mk-tabs-tab')
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Live preview')
+    expect(screen.queryByText('Unavailable')).not.toBeInTheDocument()
+  })
+
+  it('uses Base UI keyboard behavior and skips disabled tabs', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    render(<Tabs label="Example view" items={TAB_ITEMS} onValueChange={onValueChange} />)
+
+    const preview = screen.getByRole('tab', { name: 'Preview' })
+    act(() => preview.focus())
+    await user.keyboard('{ArrowRight}{ArrowRight}')
+
+    const code = screen.getByRole('tab', { name: 'Code' })
+    expect(code).toHaveFocus()
+    expect(code).toHaveAttribute('aria-selected', 'true')
+    expect(onValueChange).toHaveBeenLastCalledWith('code')
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Code sample')
+  })
+
+  it('supports controlled vertical selection without leaking event details', async () => {
+    const user = userEvent.setup()
+
+    const ControlledTabs = () => {
+      const [value, setValue] = useState('preview')
+      return (
+        <Tabs
+          label="Inspector section"
+          orientation="vertical"
+          items={TAB_ITEMS}
+          value={value}
+          onValueChange={setValue}
+        />
+      )
+    }
+
+    render(<ControlledTabs />)
+    const preview = screen.getByRole('tab', { name: 'Preview' })
+    act(() => preview.focus())
+    await user.keyboard('{ArrowDown}{ArrowDown}')
+
+    expect(screen.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Code sample')
+    expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical')
+  })
+})
+
+describe('Collapsible', () => {
+  it('opens from its trigger and preserves accessible relationships', async () => {
+    const user = userEvent.setup()
+    const onOpenChange = vi.fn()
+    render(
+      <Collapsible trigger="Advanced options" onOpenChange={onOpenChange}>
+        <p>Optional settings</p>
+      </Collapsible>,
+    )
+
+    const trigger = screen.getByRole('button', { name: 'Advanced options' })
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await user.click(trigger)
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(trigger).toHaveAttribute('data-open')
+    expect(screen.getByText('Optional settings')).toBeVisible()
+    expect(onOpenChange).toHaveBeenLastCalledWith(true)
+  })
+
+  it('supports controlled state and disabled behavior', async () => {
+    const user = userEvent.setup()
+    const onOpenChange = vi.fn()
+    const { rerender } = render(
+      <Collapsible trigger="Details" open={false} onOpenChange={onOpenChange} disabled>
+        <p>Controlled details</p>
+      </Collapsible>,
+    )
+
+    const trigger = screen.getByRole('button', { name: 'Details' })
+    expect(trigger).toHaveAttribute('aria-disabled', 'true')
+    await user.click(trigger)
+    expect(onOpenChange).not.toHaveBeenCalled()
+
+    rerender(
+      <Collapsible trigger="Details" open onOpenChange={onOpenChange}>
+        <p>Controlled details</p>
+      </Collapsible>,
+    )
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Controlled details')).toBeVisible()
+  })
+
+  it('keeps discoverable closed content mounted for find-in-page', () => {
+    render(
+      <Collapsible trigger="Reference notes" discoverable>
+        <p>Searchable implementation note</p>
+      </Collapsible>,
+    )
+
+    const note = screen.getByText('Searchable implementation note')
+    expect(note.closest('.mk-collapsible-panel')).toHaveAttribute('hidden', 'until-found')
+  })
+})
+
 describe('Dialog', () => {
   it('mounts a default-open portal inside the nearest scoped theme root', async () => {
     const user = userEvent.setup()
@@ -274,6 +399,7 @@ describe('Dialog', () => {
         trigger="Open settings"
         title="Settings"
         description="Workspace preferences"
+        closeLabel="Close settings"
         body={<input aria-label="Inside dialog" />}
         footer={<button type="button">Last action</button>}
       />,
@@ -288,7 +414,7 @@ describe('Dialog', () => {
     await user.tab()
     expect(screen.getByRole('button', { name: 'Last action' })).toHaveFocus()
     await user.tab()
-    expect(screen.getByRole('button', { name: 'Close dialog' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Close settings' })).toHaveFocus()
     await user.tab()
     await waitFor(() => expect(screen.getByLabelText('Inside dialog')).toHaveFocus())
 

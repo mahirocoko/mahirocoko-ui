@@ -13,7 +13,7 @@ This repository is building a private component and theme system for Mahiro's Re
 
 No package or recipe is ready for publication yet.
 
-`packages/ui/src` is organized by component domain (`button/`, `text-field/`, `select/`, `dialog/`). Each domain keeps a named implementation such as `button.tsx`, exposes it through `index.ts`, and owns generic folder-local `constants.ts`, `types.ts`, `variants.ts`, `theme.ts`, `classes.ts`, and `styles.css` as needed. Runtime constants remain separate from declarations, object contracts use `I`-prefixed interfaces, and Button's public variant unions derive from CVA `VariantProps`. Structural glyphs import the pinned Lucide defaults directly; the package does not maintain custom SVG icon components, a generic Icon wrapper, or a public icon API. Only proven cross-component infrastructure lives under `shared/`, `field/`, or `theme/`; root `index.ts` and `styles.css` remain package aggregators.
+`packages/ui/src` is organized by component domain (`button/`, `text-field/`, `select/`, `dialog/`, `tabs/`, `collapsible/`). Each domain keeps a named implementation such as `button.tsx`, exposes it through `index.ts`, and owns generic folder-local `constants.ts`, `types.ts`, `variants.ts`, `theme.ts`, `classes.ts`, and `styles.css` as needed. Runtime constants remain separate from declarations, object contracts use `I`-prefixed interfaces, and Button's public variant unions derive from CVA `VariantProps`. Structural glyphs import the pinned Lucide defaults directly; the package does not maintain custom SVG icon components, a generic Icon wrapper, or a public icon API. Only proven cross-component infrastructure lives under `shared/`, `field/`, or `theme/`; root `index.ts` and `styles.css` remain package aggregators.
 
 ## Foundation result
 
@@ -21,7 +21,7 @@ The equal-contract bake-off selected Base UI 1.6.0. See [`docs/decisions/001-fou
 
 ## Visual gate
 
-Mahiro rejected the first A/B/C visual round because its component anatomy, typography, and state polish were below the Intent UI/Fumadocs minimum bar. The replacement `/specimen` component and brighter semantic-color foundation are now foreground-accepted for the next bounded slice; a new Settings/Theme Editor/Docs composition remains a separate decision.
+Mahiro rejected the first A/B/C visual round because its component anatomy, typography, and state polish were below the Intent UI/Fumadocs minimum bar. The former `/specimen` established the accepted bounded component/color evidence and is now retired; its useful live gates move into the component catalog and documentation rather than remaining a separate product surface.
 
 Reference provenance and the measurable gate are documented in [`docs/references/intentui-fumadocs-quality-bar.md`](docs/references/intentui-fumadocs-quality-bar.md). Visual direction remains intentionally undecided until Mahiro accepts the component system.
 
@@ -31,7 +31,7 @@ Finite Button presentation axes are implemented as owner-local CVA variants back
 
 ## Current product direction
 
-Mahiro approved a docs-first path: build `apps/docs` into a coherent app-owned product before expanding the package further. `/` will become the Docs App front door, `/docs` its sustained working surface, and the current specimen/editor/settings routes remain Lab evidence. The shell and landing do not need to dogfood `@mahirocoko/ui`; repeated patterns may be extracted only after real reuse pressure appears.
+Mahiro approved a Docs-led product that also grows the package when the app proves a generic behavior gap. `/` is the Docs App front door, `/components` browses the six real package contracts, and `/docs` plus `/docs/components/*` form the sustained documentation surface. Header, Home, Docs, Components, and footer share one app-owned rail. The Docs workspace studies the checked-out Fumadocs Base UI source directly; package-owned Tabs and Collapsible replace app-local behavior while routing, page-tree data, search protocol, TOC composition, and brand remain app-owned. `/theme-editor` remains a workbench; the former Specimen, Contract Lab, Workspace Settings route, and Workspace Settings recipe are retired.
 
 The shared header now owns a persisted Light/Dark switch for the Docs App shell. Theme Editor previews, Component Specimen mode, and archived visual candidates remain scoped evidence surfaces, so changing the app mode never rewrites or visually contaminates the theme being inspected.
 

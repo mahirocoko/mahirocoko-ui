@@ -1,28 +1,35 @@
 ---
-title: Owned component contract
-description: The foundation-neutral API and behavior promised by the first vertical slice.
+title: ข้อตกลงของ component ที่เราดูแล
+description: API และพฤติกรรมที่ไม่ผูกกับ foundation ซึ่งรับรองไว้ใน vertical slice แรก
 ---
 
-## Initial families
+## กลุ่มแรก
 
 - Button
 - TextField
 - Select
 - Dialog
 
-## Rules
+## ส่วนที่เพิ่มจากหลักฐาน
 
-The public surface uses native boolean names, string Select options, external validation errors, and controlled/uncontrolled value or open pairs. It does not expose primitive props, compound anatomy, polymorphic rendering, or foundation event types.
+- Tabs
+- Collapsible
 
-Button keeps meaning and emphasis independent:
+พื้นที่ Docs พิสูจน์ข้อตกลงของ interaction ทั่วไปสองกลุ่มนี้จากการตรวจ source ของ Fumadocs Base UI โดยตรงและการใช้งานซ้ำใน app Public API ยังคงขอบเขตเดิม: รับ data หรือ content เข้า ส่ง string/boolean callback ที่ normalize แล้วออก มี root class เดียว และไม่เผย compound anatomy ของ Base UI
+
+## กติกา
+
+Public surface ใช้ชื่อ boolean ตาม native, ใช้ option แบบ string สำหรับ Select, รับ validation error จากภายนอก และรองรับคู่ value/open แบบ controlled หรือ uncontrolled โดยไม่เปิด primitive props, compound anatomy, polymorphic rendering หรือ event type ของ foundation ออกมา
+
+Button แยกความหมายออกจากระดับการเน้น:
 
 ```tsx
 <Button color="primary" variant="solid">Save changes</Button>
 <Button color="danger" variant="outlined">Remove member</Button>
 ```
 
-Supported colors are `neutral`, `primary`, and `danger`; supported variants are `solid`, `outlined`, `filled`, and `text`.
+สีที่รองรับคือ `neutral`, `primary` และ `danger` ส่วน variant ที่รองรับคือ `solid`, `outlined`, `filled` และ `text`
 
-## Form ownership
+## เจ้าของ form
 
-The Workspace Settings proof uses a real React Router `Form` and route action. Native serialization, pending navigation, and action-returned field errors are eligibility gates rather than optional examples.
+Workspace Settings proof ที่เลิกใช้แล้วเคยใช้ React Router `Form` และ route action จริง จึงยืนยันได้ว่า native serialization, pending navigation และ field error จาก action เป็น eligibility gate หลักฐานนี้เก็บไว้สำหรับอ้างอิงย้อนหลัง ไม่ใช่ route ที่ใช้งานอยู่ ข้อตกลงและวิธีใช้ component ปัจจุบันอยู่ใน [Components](/docs/components)

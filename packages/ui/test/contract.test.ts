@@ -1,41 +1,53 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import type { ReactNode } from 'react'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import {
   BUTTON_COLORS,
   BUTTON_SIZES,
   BUTTON_VARIANTS,
   type ButtonComponent,
+  type CollapsibleComponent,
   type DialogComponent,
   type IButtonProps,
+  type ICollapsibleProps,
   type IDialogProps,
   type ISelectOption,
   type ISelectProps,
+  type ITabItem,
+  type ITabsProps,
   type ITextFieldProps,
   type IUIComponents,
   type SelectComponent,
+  type TabsComponent,
   type TextFieldComponent,
 } from '../src'
 import { BUTTON_CLASSES } from '../src/button/classes'
 import { buttonVariants } from '../src/button/variants'
+import { COLLAPSIBLE_CLASSES } from '../src/collapsible/classes'
 import { DIALOG_CLASSES } from '../src/dialog/classes'
 import { FIELD_CLASSES } from '../src/field/classes'
 import { SELECT_CLASSES } from '../src/select/classes'
 import { cn } from '../src/shared/cn'
 import { UI_DATA_ATTRIBUTES } from '../src/shared/data-attributes'
+import { TABS_CLASSES } from '../src/tabs/classes'
 
 const declarationPath = resolve(process.cwd(), 'dist/index.d.mts')
 
 const button: ButtonComponent = () => null
+const collapsible: CollapsibleComponent = () => null
 const textField: TextFieldComponent = () => null
 const select: SelectComponent = () => null
 const dialog: DialogComponent = () => null
+const tabs: TabsComponent = () => null
 
 const components: IUIComponents = {
   Button: button,
+  Collapsible: collapsible,
   TextField: textField,
   Select: select,
   Dialog: dialog,
+  Tabs: tabs,
 }
 
 void components
@@ -113,9 +125,37 @@ describe('public contract', () => {
       | 'defaultOpen'
       | 'onOpenChange'
       | 'dismissible'
+      | 'closeLabel'
       | 'className'
       | 'ref'
     >()
+    expectTypeOf<keyof ICollapsibleProps>().toEqualTypeOf<
+      | 'trigger'
+      | 'children'
+      | 'open'
+      | 'defaultOpen'
+      | 'onOpenChange'
+      | 'disabled'
+      | 'discoverable'
+      | 'className'
+      | 'ref'
+    >()
+    expectTypeOf<keyof ITabsProps>().toEqualTypeOf<
+      | 'items'
+      | 'label'
+      | 'value'
+      | 'defaultValue'
+      | 'onValueChange'
+      | 'orientation'
+      | 'className'
+      | 'ref'
+    >()
+    expectTypeOf<ITabItem>().toEqualTypeOf<{
+      value: string
+      label: ReactNode
+      content: ReactNode
+      disabled?: boolean
+    }>()
   })
 
   it('keeps Button color and emphasis as separate owned axes', () => {
@@ -140,6 +180,12 @@ describe('public contract', () => {
     expectTypeOf<IDialogProps['onOpenChange']>().toEqualTypeOf<
       ((open: boolean) => void) | undefined
     >()
+    expectTypeOf<ICollapsibleProps['onOpenChange']>().toEqualTypeOf<
+      ((open: boolean) => void) | undefined
+    >()
+    expectTypeOf<ITabsProps['onValueChange']>().toEqualTypeOf<
+      ((value: string) => void) | undefined
+    >()
   })
 
   it('keeps select options data-owned and readonly', () => {
@@ -159,6 +205,9 @@ describe('public contract', () => {
     expect(declaration).toContain('interface ITextFieldProps')
     expect(declaration).toContain('interface ISelectProps')
     expect(declaration).toContain('interface IDialogProps')
+    expect(declaration).toContain('interface ICollapsibleProps')
+    expect(declaration).toContain('interface ITabsProps')
+    expect(declaration).toContain('interface ITabItem')
     expect(declaration).not.toMatch(/interface (Button|TextField|Select|Dialog)Props/)
     expect(declaration).not.toMatch(/react-aria|@base-ui|lucide-react|ReactAria|BaseUI/i)
     expect(declaration).not.toContain('asChild')
@@ -185,9 +234,11 @@ describe('normalized presentation hooks', () => {
         'types.ts',
         'styles.css',
       ],
+      collapsible: ['index.ts', 'collapsible.tsx', 'classes.ts', 'variants.ts', 'types.ts'],
       dialog: ['index.ts', 'dialog.tsx', 'types.ts', 'variants.ts'],
       field: ['classes.ts', 'theme.ts', 'variants.ts'],
       select: ['index.ts', 'select.tsx', 'types.ts', 'variants.ts'],
+      tabs: ['index.ts', 'tabs.tsx', 'classes.ts', 'variants.ts', 'types.ts'],
       'text-field': ['index.ts', 'text-field.tsx', 'types.ts', 'variants.ts'],
       theme: ['index.ts', 'default-theme.ts', 'default-semantic-palettes.ts', 'styles.css'],
     } as const
@@ -218,18 +269,27 @@ describe('normalized presentation hooks', () => {
 
   it('uses the selected Lucide structural icons without an owned icon wrapper', async () => {
     const sourceRoot = resolve(process.cwd(), 'src')
-    const [buttonSource, textFieldSource, selectSource, dialogSource] = await Promise.all([
-      readFile(resolve(sourceRoot, 'button/button.tsx'), 'utf8'),
-      readFile(resolve(sourceRoot, 'text-field/text-field.tsx'), 'utf8'),
-      readFile(resolve(sourceRoot, 'select/select.tsx'), 'utf8'),
-      readFile(resolve(sourceRoot, 'dialog/dialog.tsx'), 'utf8'),
-    ])
-    const componentSource = [buttonSource, textFieldSource, selectSource, dialogSource].join('\n')
+    const [buttonSource, collapsibleSource, textFieldSource, selectSource, dialogSource] =
+      await Promise.all([
+        readFile(resolve(sourceRoot, 'button/button.tsx'), 'utf8'),
+        readFile(resolve(sourceRoot, 'collapsible/collapsible.tsx'), 'utf8'),
+        readFile(resolve(sourceRoot, 'text-field/text-field.tsx'), 'utf8'),
+        readFile(resolve(sourceRoot, 'select/select.tsx'), 'utf8'),
+        readFile(resolve(sourceRoot, 'dialog/dialog.tsx'), 'utf8'),
+      ])
+    const componentSource = [
+      buttonSource,
+      collapsibleSource,
+      textFieldSource,
+      selectSource,
+      dialogSource,
+    ].join('\n')
 
     expect(buttonSource).toContain("import { LoaderCircle } from 'lucide-react'")
     expect(textFieldSource).toContain("import { CircleAlert } from 'lucide-react'")
     expect(selectSource).toContain("import { Check, ChevronDown } from 'lucide-react'")
     expect(dialogSource).toContain("import { X } from 'lucide-react'")
+    expect(collapsibleSource).toContain("import { ChevronDown } from 'lucide-react'")
     expect(componentSource).not.toContain('<svg')
   })
 
@@ -276,6 +336,19 @@ describe('normalized presentation hooks', () => {
       body: 'mk-dialog-body',
       footer: 'mk-dialog-footer',
     })
+    expect(COLLAPSIBLE_CLASSES).toEqual({
+      root: 'mk-collapsible',
+      trigger: 'mk-collapsible-trigger',
+      label: 'mk-collapsible-label',
+      indicator: 'mk-collapsible-indicator',
+      panel: 'mk-collapsible-panel',
+    })
+    expect(TABS_CLASSES).toEqual({
+      root: 'mk-tabs',
+      list: 'mk-tabs-list',
+      tab: 'mk-tabs-tab',
+      panel: 'mk-tabs-panel',
+    })
     expect(UI_DATA_ATTRIBUTES).toEqual({
       disabled: 'data-disabled',
       invalid: 'data-invalid',
@@ -300,9 +373,11 @@ describe('normalized presentation hooks', () => {
         'styles.css',
         'button/styles.css',
         'button/variants.ts',
+        'collapsible/variants.ts',
         'field/variants.ts',
         'text-field/variants.ts',
         'select/variants.ts',
+        'tabs/variants.ts',
         'dialog/variants.ts',
       ].map((path) => readFile(resolve(stylesRoot, path), 'utf8')),
     )

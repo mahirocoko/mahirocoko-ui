@@ -1,0 +1,90 @@
+---
+title: TextField
+description: Text input พร้อม label รองรับค่าแบบ controlled หรือ uncontrolled ข้อความช่วยเหลือ และ validation ที่ caller เป็นเจ้าของ
+---
+
+## การใช้งาน
+
+### ใช้เมื่อไร
+
+ใช้ `TextField` สำหรับ native text input หนึ่งช่องที่มี label ในตัว พร้อมข้อความช่วยเหลือ adornment และ validation state จากภายนอกตามต้องการ
+
+### สถานะ
+
+<ComponentExample example="text-field-states" />
+
+Component รองรับการแสดงผลแบบปกติ required, disabled, read-only และ invalid โดย caller ยังเป็นเจ้าของ validation ให้นำ `invalid` และ `errorMessage` มาจาก state ของ application หรือ form
+
+### วิธีใช้ใน workspace
+
+`@mahirocoko/ui` เป็น package แบบ private ที่ไม่ได้ publish ให้ใช้ภายใน workspace และโหลด stylesheet หนึ่งครั้ง ไม่มีคำสั่งติดตั้งแบบ public
+
+```tsx
+import { TextField } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function ProfileName() {
+  return (
+    <TextField
+      label="Display name"
+      name="displayName"
+      description="Shown to other workspace members."
+      autoComplete="name"
+      required
+    />
+  )
+}
+```
+
+## อ้างอิง
+
+### Public API
+
+| Prop | Type | ค่าเริ่มต้น | หมายเหตุ |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | ต้องระบุ | label ของ field ที่เข้าถึงได้ |
+| `description` | `ReactNode` | — | ข้อความช่วยเหลือที่เชื่อมกับ input |
+| `errorMessage` | `ReactNode` | — | validation message สำหรับ error จากภายนอก ให้ใช้คู่กับ `invalid` |
+| `leading` | `ReactNode` | — | เนื้อหาก่อน input |
+| `trailing` | `ReactNode` | — | เนื้อหาหลัง input |
+| `name` | `string` | — | ชื่อ field ของ native form |
+| `form` | `string` | — | ผูก input เข้ากับ form ผ่าน ID |
+| `type` | `HTMLInputTypeAttribute` | — | native input type |
+| `value` | `string` | — | ค่าแบบ controlled |
+| `defaultValue` | `string` | — | ค่าเริ่มต้นแบบ uncontrolled |
+| `onValueChange` | `(value: string) => void` | — | รับค่า string ถัดไป |
+| `placeholder` | `string` | — | native placeholder ใช้แทน label ไม่ได้ |
+| `autoComplete` | `string` | — | native autocomplete token |
+| `inputMode` | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | — | โหมด virtual keyboard ที่ต้องการ |
+| `required` | `boolean` | — | ใช้ native required semantics และ style ของ required label |
+| `disabled` | `boolean` | — | ปิดการใช้งาน input |
+| `readOnly` | `boolean` | — | ค่ายัง focus ได้แต่แก้ไขไม่ได้ |
+| `invalid` | `boolean` | — | เผย invalid semantics และ style |
+| `className` | `string` | — | class ที่ใช้กับ root ของ field |
+| `ref` | `Ref<HTMLInputElement>` | — | Ref ไปยัง native input |
+
+Package ยัง export `ITextFieldProps` และ `TextFieldComponent`
+
+### พฤติกรรม
+
+ใช้ `value` คู่กับ `onValueChange` สำหรับ controlled state หรือใช้ `defaultValue` สำหรับ uncontrolled state เมื่อมี `name` ค่าปัจจุบันจะรวมอยู่ใน native `FormData` ส่วน `form` ใช้ผูก input กับ form ที่อยู่นอก DOM subtree ได้
+
+ทั้ง `description` และ error ที่ตรงกันจะเชื่อมกับ input ส่วน `leading` และ `trailing` เป็น visual slot รอบ native input และไม่เปลี่ยนค่าของ input
+
+### Accessibility
+
+- TypeScript contract บังคับให้ระบุ `label` และเชื่อม label กับ input ผ่านโปรแกรม
+- `required`, `disabled`, `readOnly` และ `invalid` ส่งต่อไปยัง native หรือ ARIA semantics ที่ตรงกัน
+- อย่าใช้ placeholder text เป็น accessible name
+- เมื่อ submit แล้วระบบภายนอกส่ง error กลับมา ให้ตั้ง `invalid` ระบุ `errorMessage` และย้าย focus ใน application code เมื่อเหมาะสม
+- Adornment ที่กดได้ต้องมี label และพฤติกรรม keyboard ของตัวเอง ถ้าไม่จำเป็นต้องโต้ตอบควรใช้แบบ decorative
+
+### Style และ theme
+
+TextField ใช้ treatment ของ field label, ข้อความช่วยเหลือ, error, border, focus ring, disabled และ read-only ร่วมกับ Select ตัวแปร semantic surface, text, border, danger และ focus มาจาก theme ที่ใช้งานอยู่ `className` ชี้ไปที่ root ของ field ใช้สำหรับ layout หรือ override เฉพาะจุดโดยตั้งใจ ไม่ควรนำไปสร้าง field state ซ้ำ
+
+## หน้าที่เกี่ยวข้อง
+
+ก่อนหน้า: [Button](/docs/components/button) · ถัดไป: [Select](/docs/components/select)
+
+ดู [ข้อตกลงของ component ที่เราดูแล](/docs/contract) เพิ่มเติม

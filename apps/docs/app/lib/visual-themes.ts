@@ -29,7 +29,7 @@ export const VISUAL_CANDIDATES: Record<VisualCandidateId, VisualCandidateConfig>
         fontFamily:
           'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         fontFamilyMono:
-          '"JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+          'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
         fontSizeBase: 15,
         radiusBase: 6,
         controlHeight: 38,
@@ -64,7 +64,7 @@ export const VISUAL_CANDIDATES: Record<VisualCandidateId, VisualCandidateConfig>
         fontFamily:
           'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         fontFamilyMono:
-          '"JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+          'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
         fontSizeBase: 15,
         radiusBase: 9,
         controlHeight: 36,
@@ -109,7 +109,7 @@ export const VISUAL_CANDIDATES: Record<VisualCandidateId, VisualCandidateConfig>
         fontFamily:
           'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         fontFamilyMono:
-          '"JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+          'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
         fontSizeBase: 16,
         radiusBase: 8,
         controlHeight: 40,

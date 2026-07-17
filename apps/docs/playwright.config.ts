@@ -12,6 +12,7 @@ export default defineConfig({
   testDir: './tests',
   outputDir: `${artifacts}/test-results`,
   fullyParallel: false,
+  workers: 1,
   forbidOnly: true,
   retries: 0,
   reporter: [['list'], ['html', { outputFolder: `${artifacts}/report`, open: 'never' }]],

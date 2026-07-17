@@ -1,0 +1,66 @@
+---
+title: Collapsible
+description: การเปิดปิดเนื้อหาเสริมแบบ controlled หรือ default-open พร้อมนโยบาย disabled และ find-in-page
+---
+
+## การใช้งาน
+
+### ใช้เมื่อไร
+
+ใช้ `Collapsible` เพื่อเปิดดูเนื้อหาเสริมโดยไม่เปลี่ยน route หรือ modal context Component ดูแลความสัมพันธ์ระหว่าง trigger กับ panel, open state, การสั่งงานด้วย keyboard และ disclosure indicator ให้สม่ำเสมอ
+
+### การเปิดปิดและสถานะ
+
+<ComponentExample example="collapsible-states" />
+
+`discoverable` จะยัง mount เนื้อหาที่ปิดไว้ด้วยพฤติกรรม `hidden="until-found"` ของ platform เพื่อให้การค้นหาในหน้าของ browser เปิดเนื้อหานั้นได้ ใช้นโยบายนี้เฉพาะเมื่อเนื้อหาอ้างอิงที่ปิดอยู่ควรยังค้นหาเจอ
+
+### วิธีใช้ใน workspace
+
+```tsx
+import { Collapsible } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function AdvancedSettings() {
+  return (
+    <Collapsible trigger="Advanced options" discoverable>
+      <p>Optional settings remain available to browser find-in-page.</p>
+    </Collapsible>
+  )
+}
+```
+
+## อ้างอิง
+
+### Public API
+
+| Prop | Type | ค่าเริ่มต้น | หมายเหตุ |
+| --- | --- | --- | --- |
+| `trigger` | `ReactNode` | ต้องระบุ | label ของ disclosure ที่มองเห็นได้ |
+| `children` | `ReactNode` | ต้องระบุ | เนื้อหาใน panel |
+| `open` | `boolean` | — | open state แบบ controlled |
+| `defaultOpen` | `boolean` | `false` | open state เริ่มต้นแบบ uncontrolled |
+| `onOpenChange` | `(open: boolean) => void` | — | เรียกด้วย open state หลัง normalize แล้ว |
+| `disabled` | `boolean` | `false` | ป้องกันการเปลี่ยนสถานะโดยยังคง semantics ไว้ |
+| `discoverable` | `boolean` | `false` | ทำให้ browser find-in-page ยังค้นหาเนื้อหาที่ปิดอยู่ได้ |
+| `className` | `string` | — | class ที่ใช้กับ root element |
+| `ref` | `Ref<HTMLDivElement>` | — | Ref ไปยัง root element |
+
+### พฤติกรรมและ accessibility
+
+- Trigger เป็น button จริง มี `aria-expanded` และเชื่อมกับ panel
+- Enter และ Space ใช้สลับสถานะ disclosure แบบ uncontrolled
+- Caller แบบ controlled เป็นเจ้าของ `open` ส่วนแบบ uncontrolled ระบุ `defaultOpen` ได้
+- Disclosure ที่ disabled เผย disabled semantics และไม่เปลี่ยนสถานะ
+- Indicator เป็น decorative ส่วน trigger label ยังคงเป็น accessible name
+- `discoverable` เป็นนโยบายของเนื้อหา ไม่ใช่ตัวเลือก animation
+
+### Style และ theme
+
+Root, trigger, label, indicator และ panel ใช้ hook `mk-collapsible*` ที่คงที่ Transition ของ height และ opacity อ่านขนาด panel ที่ Base UI วัดไว้ และจะเปลี่ยนเป็นแทบจะทันทีเมื่อเปิด reduced motion ส่วน semantic role ของ surface, border, text, disabled และ focus มาจาก theme ที่เป็นเจ้าของ
+
+## หน้าที่เกี่ยวข้อง
+
+ก่อนหน้า: [Tabs](/docs/components/tabs) · ถัดไป: [ผลการเลือก foundation](/docs/results)
+
+ดู [ข้อตกลงของ component ที่เราดูแล](/docs/contract) เพิ่มเติม

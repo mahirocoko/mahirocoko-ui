@@ -16,6 +16,7 @@ export interface IDialogProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   dismissible?: boolean
+  closeLabel?: string
   className?: string
   ref?: Ref<HTMLDivElement>
 }

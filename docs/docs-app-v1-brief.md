@@ -1,7 +1,7 @@
 # Docs App V1 frontend design brief
 
-Date: 2026-07-16  
-Status: dark shared-shell Phase A correction active; awaits Mahiro review  
+Date: 2026-07-17
+Status: shared-rail and component-documentation correction active; awaits Mahiro review
 Owner: Mahiro  
 Mode: app-owned overhaul + whole-composition reset  
 Frontend-design retention: project-private
@@ -14,26 +14,33 @@ Frontend-design retention: project-private
 
 > **Shared mode control — 2026-07-16:** Mahiro requested the app mode switch in the top-right shared header. The Docs App shell now persists Light/Dark selection and restores Light before paint, while Theme Editor previews, Component Specimen mode, and archived visual candidates remain scoped evidence surfaces. Scoped Dialog portals inherit the nearest proof theme rather than leaking the app shell mode into overlays.
 
+> **Docs and Components correction — 2026-07-17:** Mahiro rejected the independently offset Docs layout and selected a shared container boundary across Header, Home, Docs, Components, and Footer. `/components` initially became the truthful four-component catalog, with each entry opening hand-authored reference documentation under `/docs/components/<slug>` using useful Intent UI/Ant Design anatomy without copying trade dress. The later source-first correction expands that truthful set with package-owned Tabs and Collapsible. Mahiro explicitly approved full source removal of `/contract-lab`, `/workspace/settings`, the Workspace Settings recipe, and the superseded `/specimen` after its useful browser gates migrate into component documentation.
+
+> **Docs navigation refinement — 2026-07-17:** Mahiro supplied Fumadocs sidebar and `On this page` references for a second Docs pass. Adapt the useful working-surface anatomy through mahirocoko/ui's own blue/neutral language: functional search, package scope, grouped icon-led page tree, active connected desktop TOC, and compact mobile/tablet TOC disclosure. Reject Fumadocs yellow, logo, framework switcher, sponsor card, and copied trade dress.
+
+> **Source-first and package-ownership correction — 2026-07-17:** Mahiro rejected the screenshot-informed app-local approximation. The local Fumadocs checkout at `fuma-nama/fumadocs` commit `98a899ae4` is implementation evidence, not merely a mood reference. Read its current Base UI DocsLayout/sidebar/search/DocsPage/TOC/Tabs/Collapsible source, promote proven generic gaps such as owned `Tabs` and `Collapsible` contracts into `@mahirocoko/ui`, then compose Docs from those package components plus Fumadocs Core. This supersedes the blanket package freeze and “Docs does not need to dogfood” posture for behavior already being reimplemented. It does not authorize copying Fumadocs identity/trade dress or speculative primitives without reuse evidence. Exact source relationships: [`docs/references/fumadocs-docs-source-adaptation.md`](references/fumadocs-docs-source-adaptation.md).
+
 ## Current reality
 
 ### Repo-proven product reality
 
 - `mahirocoko/ui` is a private quality layer for Mahiro's personal React web projects. It is not publication-ready.
-- Commit `e66557a` established the first Base UI-backed foundation: `@mahirocoko/theme`, `@mahirocoko/ui`, one Workspace Settings recipe, and a React Router/Fumadocs Core documentation application.
-- The package proof owns Button, TextField, Select, Dialog, deterministic theme compilation, runtime application, JSON/CSS/TypeScript projection, contrast diagnostics, and browser gates.
-- `/specimen`, `/theme-editor`, `/contract-lab`, `/workspace/settings`, and `/visual/*` are evidence routes. They are not the accepted visual language of the product.
-- The current Phase A candidate replaces `/` with an executable system front door and wraps Home, Docs, Component Specimen, Theme Editor, Workspace Settings, Contract Lab, and archived visual routes in one root-owned header/footer.
-- `apps/docs` already has the right runtime for the next phase: React Router Framework/file routes, SSR/hydration, Fumadocs Core/MDX, self-hosted Manrope, Noto Sans Thai, and JetBrains Mono, and Playwright coverage.
+- Commit `e66557a` established the first Base UI-backed foundation and historical Workspace Settings proof. The current product retains `@mahirocoko/theme`, `@mahirocoko/ui`, and the React Router/Fumadocs Core documentation application while retiring that recipe/proof surface.
+- The package proof owns Button, TextField, Select, Dialog, Tabs, Collapsible, deterministic theme compilation, runtime application, JSON/CSS/TypeScript projection, contrast diagnostics, and browser gates.
+- `/components` and `/docs/components/*` now own the current component catalog, examples, contracts, states, and accessibility notes. `/theme-editor` remains a workbench and `/visual/*` remains rejected historical evidence.
+- The current Phase A candidate uses one root-owned header/footer and one canonical `site-rail` across Home, Docs, Components, and Footer.
+- `apps/docs` already has the right runtime for the next phase: React Router Framework, SSR/hydration, Fumadocs Core/MDX, self-hosted Manrope and Noto Sans Thai, a dependency-free system-mono technical role, and Playwright coverage.
 - Fumadocs UI is not installed. Fumadocs Core owns content/IA capability, not the site appearance.
 
 ### Approved direction
 
 - Make the Docs App look and work like a coherent product before expanding the design-system package.
 - Treat `/` as the presentation/front-door route of the Docs App rather than creating a separate landing application now.
-- The Docs App shell, landing composition, navigation, local controls, and brand expression may be entirely app-owned. It does **not** need to dogfood `@mahirocoko/ui`.
-- Freeze unrelated package/component expansion while the Docs App reveals real reuse pressure. The explicit per-mode semantic color correction above is the only currently approved package exception; extract other patterns only after repeated ownership is proven.
+- Docs-specific layout, page-tree data, routing, search protocol, TOC composition, copy, and brand expression remain app-owned, but generic behavior already being recreated in the app must use an owned `@mahirocoko/ui` component when its contract is proven.
+- Bounded package growth currently includes `Tabs` and `Collapsible`, backed by Base UI and verified at package plus Docs integration boundaries. Keep Command, ScrollArea, Separator, and generic Tree deferred until a stable reusable contract is demonstrated.
 - Use a dark near-black canvas, restrained blue accent, hairline rails, connected work surfaces, and compact information density adapted from Intent UI.
-- Use `"Manrope Variable", "Noto Sans Thai Variable", ui-sans-serif, system-ui, sans-serif` for application surfaces; retain JetBrains Mono for technical values.
+- Use `"Manrope Variable", "Noto Sans Thai Variable", ui-sans-serif, system-ui, sans-serif` for application surfaces. Technical values use `ui-monospace`, SFMono, Menlo, Monaco, Consolas, and system fallbacks; Docs must not load JetBrains Mono.
+- Active product routes are bilingual with Thai as the canonical/default source and unprefixed URL. English uses the `/en` prefix. This covers Header/Footer, Home, Components catalog, Search, Sidebar, TOC, and Docs articles; Theme Editor and the rejected visual archive remain outside the first complete translation boundary.
 - Apply the owner-approved Mac-product profile through precision, typography, blur, depth, and tactile controls without fake macOS chrome.
 - One root-owned header and footer must frame every route; route-local chrome may only provide subordinate context or section navigation.
 - The separate active conversation owns `docs/references/visual-language-atlas/`; this brief does not modify or promote that pilot.
@@ -56,7 +63,7 @@ Frontend-design retention: project-private
 - **Desired emotional read:** precise, calm, inspectable, and personally authored—not sterile, generic, or performatively technical.
 - **Productive tension:** the host application should have a recognizable point of view while the package remains neutral and adaptable.
 - **Trust posture:** show real components, state behavior, token consequences, tests, and decisions. Do not substitute marketing adjectives for inspectable proof.
-- **Existing identity:** the `mahirocoko/ui` name, blue semantic anchor, Manrope/Noto Sans Thai/JetBrains Mono application typography, proof-first methodology, and explicit separation between app composition and package primitives.
+- **Existing identity:** the `mahirocoko/ui` name, blue semantic anchor, Manrope/Noto Sans Thai application typography with restrained system mono, proof-first methodology, and explicit separation between app composition and package primitives.
 - **Unknown:** final visual heritage, signature assets, and how much warmth/expression Mahiro will approve after Atlas calibration.
 
 ### Owner-profile activation
@@ -113,7 +120,7 @@ This relationship should shape the opening composition, examples, navigation voc
 
 - React Router SSR/hydration and file-route behavior.
 - Fumadocs Core/MDX content ownership and search capability.
-- Existing proof route URLs, form actions, labels/field ownership, keyboard behavior, and automated tests unless a migration is explicitly planned.
+- Shared package behavior, keyboard contracts, and useful rendered browser gates migrated from retired proof routes.
 - `/visual/a|b|c` as rejected historical evidence, not live candidates.
 - Package API/theme contracts and current contrast/accessibility boundaries.
 - Real content provenance and no unsupported release claims.
@@ -123,13 +130,13 @@ This relationship should shape the opening composition, examples, navigation voc
 
 - `/` structure, copy hierarchy, navigation, and app-owned visual expression.
 - `/docs` shell, navigation hierarchy, article rhythm, TOC/search presentation, and responsive composition.
-- How proof routes are categorized and linked from the new shell.
+- How documentation, component catalog, workbench, and archive routes are categorized and linked from the shell.
 - App-local tokens, components, CSS, icons, and motion used only by `apps/docs`.
 - Route-level visual ownership so evidence pages do not define the site brand.
 
 ### Not approved by this brief
 
-- Deleting or renaming existing proof URLs.
+- Deleting or renaming additional routes beyond the explicitly retired Specimen, Contract Lab, and Workspace Settings surfaces.
 - Changing package public APIs, adding components/variants, or promoting Docs App styles into `packages/ui`.
 - Adding a separate landing application, UI framework, font, icon library, or motion engine.
 - Publishing, analytics, authentication, billing, or external contribution flows.
@@ -141,8 +148,8 @@ This relationship should shape the opening composition, examples, navigation voc
 | Base UI is the private behavior foundation | `docs/decisions/001-foundation-bakeoff.md` | Base UI 1.6.0 won the frozen bake-off | Decision summary + live component state | Do not imply Base UI is public API |
 | Theme values resolve deterministically | `packages/theme` tests/compiler | JSON seed resolves to semantic/component values and exports | Small source → role → render demonstration | Do not show fake runtime editing behavior |
 | Button meaning and emphasis are independent | `packages/ui/src/button.tsx`, color decision | `color` and `variant` are separate contracts | Compact real matrix or selected cells | Keep full matrix in Lab, not necessarily the landing hero |
-| Components preserve interaction/accessibility behavior | UI/browser tests and `/specimen` | Covered states pass current gates | Real focused/open/error/pending examples | Build/tests are not proof of final visual language |
-| Recipes remain app-owned | `recipes/workspace-settings` | Recipe imports package components | Architecture relationship and link | One recipe does not establish a broad catalog |
+| Components preserve interaction/accessibility behavior | UI/browser tests and `/docs/components/*` | Covered states pass current gates | Real focused/open/error/pending examples | Build/tests are not proof of final visual language |
+| Component catalog is truthful | `packages/ui/src` and `/components` | Exactly six public component families exist | Six linked previews and exact source paths | Do not imply public package availability or a larger catalog |
 | Package is available for public installation | none | Not established | none | Must not be claimed |
 
 ## Information architecture
@@ -151,21 +158,17 @@ This relationship should shape the opening composition, examples, navigation voc
 
 ```text
 /                         Docs App front door
+/components               Truthful current component catalog
 /docs                     Documentation index/workspace
 /docs/foundations/*       Decisions, contracts, accessibility, styling
 /docs/components/*        Current package components and states
 /docs/theme/*             Theme model, roles, runtime, export
-/docs/recipes/*           App-owned compositions when proven
 
-/lab                      Evidence index (new organizational route; optional first pass)
-/specimen                 Preserved direct proof route
-/contract-lab             Preserved direct proof route
-/theme-editor             Preserved engine proof
-/workspace/settings       Preserved framework/recipe proof
+/theme-editor             Engine workbench
 /visual/a|b|c             Preserved rejected evidence
 ```
 
-The first implementation may reorganize content and navigation without moving all MDX files or changing direct URLs. Route aliases/migrations require a separate plan only when necessary.
+The retired proof URLs intentionally return not found; no aliases preserve product surfaces that Mahiro explicitly removed.
 
 ## Landing/front-door composition
 
@@ -173,11 +176,11 @@ The landing is part of the Docs App, not a separate marketing product. Its prima
 
 | Section | User question | Verified product fact | Proof artifact | Surface role | Mobile behavior | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Stable header | Where am I and where can I go? | Docs, components/theme material, and Lab exist | Direct navigation | Quiet orientation | Compact menu preserving Docs and Lab | Verified |
-| Concise proposition | What is `mahirocoko/ui`? | Private owned React quality layer | H1, short truth, Docs/Lab actions | Orient without delaying proof | Left-aligned and compact | Revised hypothesis |
-| Executable system sheet | What does one system decision actually change? | Theme roles, four components, and Workspace Settings recipe exist | Full-width live Theme → UI → Recipe field | Dominant page object and credibility carrier | Selected one/two-column proof; secondary cells may collapse | Required revision |
-| System directory | Where do Theme, Components, Recipes, and Decisions live? | Current docs/evidence routes exist | Compact categorized navigation | Replace separate Ownership/Method chapters | Linear grouped directory | Required revision |
-| Documentation handoff | Where do I continue? | Docs and Lab routes exist | Short status + Docs/Lab actions | Restraint, not second thesis | Plain full-width actions | Required revision |
+| Stable header | Where am I and where can I go? | Docs, Components, and Theme exist | Direct navigation inside the canonical rail | Quiet orientation | Compact menu preserving all three destinations | Active correction |
+| Concise proposition | What is `mahirocoko/ui`? | Private owned React quality layer | H1, short truth, Docs/Components actions | Orient without delaying proof | Left-aligned and compact | Revised hypothesis |
+| Executable system sheet | What does one system decision actually change? | Theme roles and six real components exist | Full-width live Theme → UI field | Dominant page object and credibility carrier | Two columns collapse to one | Active correction |
+| System directory | Where do Theme, Components, and Decisions live? | Current docs/workbench/archive routes exist | Compact categorized navigation | Replace separate Ownership/Method chapters | Linear grouped directory | Active correction |
+| Documentation handoff | Where do I continue? | Docs and Components routes exist | Short status + Docs/Components actions | Restraint, not second thesis | Plain full-width actions | Active correction |
 
 ### Opening composition requirement
 
@@ -201,7 +204,7 @@ The primary object is the current document and its relationship to package sourc
 ### Recommended anatomy
 
 - restrained global product header;
-- stable documentation navigation grouped by Foundations, Components, Theme, Recipes, and Decisions;
+- stable documentation navigation grouped by current overview, Components, contracts, Theme, results, and Decisions;
 - dominant article surface with readable prose/code rhythm;
 - contextual TOC only when article length earns it;
 - search attached to documentation scope;
@@ -210,12 +213,12 @@ The primary object is the current document and its relationship to package sourc
 
 Avoid wrapping every navigation group, article section, code sample, and metadata item in independent cards. Surface tiers should communicate ownership and depth.
 
-## Evidence/Lab relationship
+## Evidence relationship
 
-Lab is a supporting evidence environment, not the site identity.
+Historical evidence supports the product but does not require a permanent live route.
 
-- Existing proof routes retain their current behavior until separately recomposed.
-- Landing and Docs may link to exact proof states where those states support a claim.
+- Current component examples and browser gates live beside their documentation.
+- Landing and Docs link to current contracts or clearly labeled historical decisions where those support a claim.
 - Rejected visual candidates remain labeled historical evidence and should not appear as equal current destinations in primary navigation.
 - Diagnostics and exhaustive matrices belong in Lab or contextual disclosures, not the opening composition.
 
@@ -319,10 +322,10 @@ Only then move behavior or roles into `packages/ui`, `packages/theme`, or `recip
 
 ### Phase A — shell and content ownership
 
-- establish one root-owned dark header/footer and app-style boundary across every route;
-- update stale foundation-lab copy and primary navigation;
-- implement the revised proposition → executable system sheet → system directory → restrained handoff sequence;
-- keep proof route functionality intact.
+- establish one root-owned header/footer and canonical `site-rail` boundary across Home, Docs, Components, and Footer;
+- remove the explicitly retired Specimen, Contract Lab, Workspace Settings route, recipe, links, and stale product claims;
+- implement the revised Theme → UI system sheet, truthful six-component catalog, and linked component reference pages;
+- migrate useful rendered behavior gates into the surviving component documentation.
 
 ### Phase B — first whole-composition render
 
@@ -332,15 +335,15 @@ Only then move behavior or roles into `packages/ui`, `packages/theme`, or `recip
 
 ### Phase C — documentation workspace
 
-- recompose `/docs` around article/navigation/search ownership;
-- test real long content, code, decisions, and mobile navigation;
-- connect claims back to exact source/evidence routes.
+- keep `/docs` inside the canonical rail with tree/article/TOC ownership;
+- hand-author Preview/Code, workspace usage, public API, states, accessibility, and theme notes for each real component;
+- test long content, API tables, code, active navigation, and mobile disclosure behavior.
 
-### Phase D — Lab organization
+### Phase D — workbench and archive organization
 
-- add a clear evidence index if useful;
-- demote rejected visual routes from primary navigation;
-- preserve direct URLs and test contracts.
+- keep Theme Editor as a workbench rather than a primary component destination;
+- keep rejected visual routes as clearly labeled historical archive evidence;
+- do not recreate retired proof routes merely to preserve old IA.
 
 ### Phase E — extraction audit
 
@@ -353,7 +356,7 @@ Only then move behavior or roles into `packages/ui`, `packages/theme`, or `recip
 | --- | --- | --- | --- |
 | Current package was designed without a mature product host | Build Docs App first and extract later | Continue expanding the system in isolation | Approved |
 | Presentation and docs share runtime/content | Use one Docs App with `/` front door | Create a separate landing app immediately | Approved |
-| Current proof routes are valuable but visually provisional | Preserve them as Lab evidence | Let proof routes define the product identity | Approved |
+| Specimen, Contract Lab, and Workspace Settings had useful evidence but wrong product ownership | Move useful gates into component docs and retire their source | Keep permanent proof routes as primary IA | Approved 2026-07-17 |
 | Dogfooding would make the package choose the site before real use | Allow app-owned UI | Require every shell element to use `@mahirocoko/ui` | Approved |
 | Atlas is concurrently owned and not saturated | Reserve visual-language integration points | Treat Batch 01 as final style doctrine | Approved boundary |
 | Personal project direction is thin | Use owner profile only as reversible prior | Copy macOS/Apple visual shorthand | Recommended |
@@ -372,11 +375,13 @@ Only then move behavior or roles into `packages/ui`, `packages/theme`, or `recip
 - Landing: first viewport, complete page, proof section, final action, failed/disabled media fallback if media is introduced.
 - Docs: index, long article, code-heavy article, active navigation, search open/results/empty, mobile navigation open/closed.
 - Global: keyboard traversal, visible focus, reduced motion, text zoom/content stress, no horizontal overflow, useful landmarks/headings, truthful links.
-- Lab: existing interaction and browser tests remain green.
+- Components: catalog search/routing, package-owned Preview/Code Tabs and disclosures, Button/Text Field/Select/Dialog behavior, and retired-route 404 boundaries remain green.
 - Visual: whole-composition screenshot before local polish; section-anchor captures; desktop/mobile matched-content review; brand-fit check without relying only on the name.
 - Product truth: every landing claim reconciled against the matrix above after copy polish.
 
 Passing `pnpm check` is necessary but not a visual acceptance result. Mahiro's foreground whole-composition judgment remains authoritative.
+
+Current claimed evidence is recorded in [`docs/verification/docs-components-catalog.md`](verification/docs-components-catalog.md).
 
 ## Open question / blocker
 

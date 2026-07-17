@@ -1,24 +1,25 @@
 import { Link } from 'react-router'
 import { FOUNDATION_NAME } from '@/lib/foundation'
 
-interface EvidenceHeaderProps {
+interface IEvidenceHeaderProps {
   label: string
 }
 
-export function EvidenceHeader({ label }: EvidenceHeaderProps) {
-  return (
-    <aside className="route-context-bar" aria-label="Evidence context">
-      <div className="route-context-inner">
-        <span>
-          Lab / {label} / {FOUNDATION_NAME}
-        </span>
-        <nav aria-label="Evidence sections">
-          <Link to="/workspace/settings">Workspace</Link>
-          <Link to="/contract-lab">States</Link>
-          <Link to="/theme-editor">Theme</Link>
-          <Link to="/specimen">Components</Link>
-        </nav>
-      </div>
-    </aside>
-  )
-}
+const EvidenceHeader = ({ label }: IEvidenceHeaderProps) => (
+  <aside className="route-context-bar" aria-label="Workbench context">
+    <div className="site-rail route-context-inner">
+      <span>
+        Workbench / {label} / {FOUNDATION_NAME}
+      </span>
+      <nav aria-label="Workbench sections">
+        <Link to="/docs">Docs</Link>
+        <Link to="/components">Components</Link>
+        <Link to="/theme-editor" aria-current="page">
+          Theme
+        </Link>
+      </nav>
+    </div>
+  </aside>
+)
+
+export { EvidenceHeader }

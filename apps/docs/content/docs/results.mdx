@@ -1,34 +1,34 @@
 ---
-title: Foundation result
-description: Base UI remains the frozen behavior foundation while Docs App V1 becomes the next real consumer.
+title: ผลการเลือก foundation
+description: Base UI ยังคงเป็น behavior foundation ที่ล็อกไว้ ขณะที่ Docs App V1 เป็นผู้ใช้งานจริงรายถัดไป
 ---
 
-## Decision
+## ผลตัดสิน
 
-Base UI 1.6.0 becomes the hidden primitive foundation for `@mahirocoko/ui`.
+Base UI 1.6.0 เป็น primitive foundation ที่ซ่อนอยู่ภายใน `@mahirocoko/ui`
 
-This selects behavior and integration machinery, not a visual style.
+การเลือกนี้เลือกพฤติกรรมและกลไก integration ไม่ใช่ visual style
 
-## Gate result
+## ผลการตรวจ
 
-Both candidates completed the production browser matrix with 68 passing checks, 4 intentional non-Chromium forced-colors skips, and no failures. Both also passed SSR, hydration, route action, keyboard, focus, read-only, declaration leak, axe, reduced-motion, and Chromium forced-colors gates.
+candidate ทั้งสองผ่าน production browser matrix 68 รายการ มี 4 รายการที่ตั้งใจ skip การทดสอบ forced-colors บน browser ที่ไม่ใช่ Chromium และไม่มีรายการล้มเหลว ทั้งคู่ยังผ่าน gate ด้าน SSR, hydration, route action, keyboard, focus, read-only, declaration leak, axe, reduced-motion และ Chromium forced-colors
 
-## Objective difference
+## ความต่างที่วัดได้
 
-Base UI's candidate-attributed build measured 50,554 bytes gzip versus 58,649 bytes for React Aria. Base UI also exposed real `aria-readonly` semantics on the Select combobox, while the React Aria lane required a controlled, focusable, non-opening trigger that announced itself as unavailable.
+build เฉพาะส่วนของ candidate ฝั่ง Base UI มีขนาด gzip 50,554 bytes เทียบกับ React Aria ที่ 58,649 bytes นอกจากนี้ Base UI ยังมี `aria-readonly` semantics จริงบน Select combobox ส่วน React Aria ต้องใช้ trigger แบบ controlled ที่ focus ได้ เปิดไม่ได้ และประกาศตัวเองว่า unavailable
 
-## Weighted score
+## คะแนนถ่วงน้ำหนัก
 
-| Category | Weight | React Aria | Base UI |
+| หมวด | น้ำหนัก | React Aria | Base UI |
 | --- | ---: | ---: | ---: |
-| Accessibility and behavior | 40 | 38.5 | 40.0 |
-| React Router, SSR, and hydration | 20 | 20.0 | 20.0 |
-| Developer experience and documentation | 15 | 14.0 | 13.0 |
+| Accessibility และพฤติกรรม | 40 | 38.5 | 40.0 |
+| React Router, SSR และ hydration | 20 | 20.0 | 20.0 |
+| Developer experience และเอกสาร | 15 | 14.0 | 13.0 |
 | Bundle cost | 10 | 8.0 | 9.5 |
-| Tailwind state styling | 5 | 4.5 | 4.5 |
-| Maintenance risk | 10 | 7.5 | 8.5 |
-| **Total** | **100** | **92.5** | **95.5** |
+| การ style state ด้วย Tailwind | 5 | 4.5 | 4.5 |
+| ความเสี่ยงในการดูแล | 10 | 7.5 | 8.5 |
+| **รวม** | **100** | **92.5** | **95.5** |
 
-## Next decision
+## การตัดสินใจถัดไป
 
-The winner is promoted and the experimental foundation lanes are deleted. Mahiro chose Neither for the first visual A/B/C round, so those routes remain rejected evidence. The rebuilt [Component specimen](/specimen) later passed its bounded foreground gate. The next direction is not to force that proof styling across every route: Docs App V1 is an app-owned product surface, and reusable patterns will be extracted only after real use proves them.
+ตัวเลือกที่ชนะถูกย้ายเข้า package และลบสายทดลองของ foundation แล้ว Mahiro เลือก Neither ใน visual A/B/C รอบแรก route เหล่านั้นจึงเป็น archive ย้อนหลังที่มีป้ายกำกับชัดเจน ไม่ใช่ candidate ปัจจุบัน Component Specimen ที่สร้างใหม่ภายหลังผ่าน foreground gate ตามขอบเขต ก่อนจะเลิกใช้ live route จากนั้น Docs App V1 พิสูจน์ช่องว่างด้านพฤติกรรมทั่วไปสองจุดผ่านการใช้งานจริงและการตรวจ source ของ Fumadocs Base UI โดยตรง ทำให้ Tabs และ Collapsible ย้ายเข้า package ส่วน layout, tree data, search protocol และการประกอบ TOC ของ Docs ยังเป็นหน้าที่ของ app ดู package surface ที่รองรับได้ใน [Components](/docs/components)

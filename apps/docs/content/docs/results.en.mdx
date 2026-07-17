@@ -1,0 +1,34 @@
+---
+title: Foundation result
+description: Base UI remains the frozen behavior foundation while Docs App V1 becomes the next real consumer.
+---
+
+## Decision
+
+Base UI 1.6.0 becomes the hidden primitive foundation for `@mahirocoko/ui`.
+
+This selects behavior and integration machinery, not a visual style.
+
+## Gate result
+
+Both candidates completed the production browser matrix with 68 passing checks, 4 intentional non-Chromium forced-colors skips, and no failures. Both also passed SSR, hydration, route action, keyboard, focus, read-only, declaration leak, axe, reduced-motion, and Chromium forced-colors gates.
+
+## Objective difference
+
+Base UI's candidate-attributed build measured 50,554 bytes gzip versus 58,649 bytes for React Aria. Base UI also exposed real `aria-readonly` semantics on the Select combobox, while the React Aria lane required a controlled, focusable, non-opening trigger that announced itself as unavailable.
+
+## Weighted score
+
+| Category | Weight | React Aria | Base UI |
+| --- | ---: | ---: | ---: |
+| Accessibility and behavior | 40 | 38.5 | 40.0 |
+| React Router, SSR, and hydration | 20 | 20.0 | 20.0 |
+| Developer experience and documentation | 15 | 14.0 | 13.0 |
+| Bundle cost | 10 | 8.0 | 9.5 |
+| Tailwind state styling | 5 | 4.5 | 4.5 |
+| Maintenance risk | 10 | 7.5 | 8.5 |
+| **Total** | **100** | **92.5** | **95.5** |
+
+## Next decision
+
+The winner is promoted and the experimental foundation lanes are deleted. Mahiro chose Neither for the first visual A/B/C round; those routes remain a clearly labeled historical archive, never current candidates. A rebuilt Component Specimen later passed its bounded foreground gate and its live route was retired. Docs App V1 then proved two generic behavior gaps through real use and direct Fumadocs Base UI source inspection: Tabs and Collapsible now join the package, while Docs-specific layout, tree data, search protocol, and TOC composition remain app-owned. The supported package surface is documented under [Components](/docs/components).

@@ -131,21 +131,12 @@ importers:
 
   apps/docs:
     dependencies:
-      '@fontsource-variable/geist':
-        specifier: 'catalog:'
-        version: 5.2.9
-      '@fontsource-variable/jetbrains-mono':
-        specifier: 'catalog:'
-        version: 5.2.8
       '@fontsource-variable/manrope':
         specifier: 'catalog:'
         version: 5.2.8
       '@fontsource-variable/noto-sans-thai':
         specifier: 'catalog:'
         version: 5.2.8
-      '@mahirocoko/recipe-workspace-settings':
-        specifier: workspace:*
-        version: link:../../recipes/workspace-settings
       '@mahirocoko/theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -308,21 +299,6 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 4.1.10(@types/node@26.1.1)(jsdom@29.1.1)(vite@8.1.4(@types/node@26.1.1)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.0))
-
-  recipes/workspace-settings:
-    devDependencies:
-      '@mahirocoko/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.2.17
-      react:
-        specifier: 'catalog:'
-        version: 19.2.7
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
 
 packages:
 

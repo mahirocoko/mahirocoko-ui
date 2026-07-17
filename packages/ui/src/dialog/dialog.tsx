@@ -17,6 +17,7 @@ const Dialog: DialogComponent = ({
   defaultOpen,
   onOpenChange,
   dismissible = true,
+  closeLabel = 'Close dialog',
   className,
   ref,
 }: IDialogProps) => {
@@ -77,7 +78,7 @@ const Dialog: DialogComponent = ({
                 </div>
               ) : null}
               {dismissible ? (
-                <BaseDialog.Close className={DIALOG_VARIANTS.close} aria-label="Close dialog">
+                <BaseDialog.Close className={DIALOG_VARIANTS.close} aria-label={closeLabel}>
                   <X aria-hidden />
                 </BaseDialog.Close>
               ) : null}

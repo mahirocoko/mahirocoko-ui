@@ -1,9 +1,18 @@
 import { compileInlineStyleObject } from '@mahirocoko/theme'
 import { UI_COMPONENT_THEMES } from '@mahirocoko/ui'
-import type { CSSProperties } from 'react'
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import { type CSSProperties, useEffect } from 'react'
+import {
+  isRouteErrorResponse,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useParams,
+} from 'react-router'
 import { SiteFooter, SiteHeader } from '@/components/site/site-chrome'
 import { APP_THEME, APP_THEME_STORAGE_KEY } from '@/lib/app-theme'
+import { AppI18nProvider, getAppLocale, useAppI18n } from '@/lib/i18n'
 import type { Route } from './+types/root'
 import './app.css'
 
@@ -22,10 +31,10 @@ const lightThemeStyle = compileInlineStyleObject(APP_THEME, {
 const themeBootScript = `(()=>{try{if(localStorage.getItem(${JSON.stringify(APP_THEME_STORAGE_KEY)})!=="light")return;const root=document.documentElement;root.dataset.mahiroMode="light";const values=${JSON.stringify(lightThemeStyle)};for(const [name,value] of Object.entries(values))root.style.setProperty(name,value)}catch{}})()`
 
 export const meta: Route.MetaFunction = () => [
-  { title: 'mahirocoko/ui · private React system' },
+  { title: 'mahirocoko/ui · ระบบคอมโพเนนต์ React' },
   {
     name: 'description',
-    content: 'Documentation, theme resolution, and interaction evidence for mahirocoko/ui.',
+    content: 'เอกสารอ้างอิงคอมโพเนนต์และระบบธีมของ mahirocoko/ui',
   },
 ]
 
@@ -33,10 +42,30 @@ export const links: Route.LinksFunction = () => [
   { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
 ]
 
+const AppFrame = ({ children }: { children: React.ReactNode }) => {
+  const { isThai } = useAppI18n()
+
+  return (
+    <>
+      <a className="site-skip-link" href="#main-content">
+        {isThai ? 'ข้ามไปยังเนื้อหา' : 'Skip to content'}
+      </a>
+      <SiteHeader />
+      <div className="site-route-content" id="main-content">
+        {children}
+      </div>
+      <SiteFooter />
+    </>
+  )
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
+  const params = useParams()
+  const locale = getAppLocale(params.lang)
+
   return (
     <html
-      lang="en"
+      lang={locale}
       suppressHydrationWarning
       data-mahiro-theme={APP_THEME.id}
       data-mahiro-mode="dark"
@@ -51,9 +80,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body>
-        <SiteHeader />
-        <div className="site-route-content">{children}</div>
-        <SiteFooter />
+        <AppI18nProvider>
+          <AppFrame>{children}</AppFrame>
+        </AppI18nProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -62,10 +91,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    document.documentElement.dataset.appHydrated = 'true'
+    return () => {
+      delete document.documentElement.dataset.appHydrated
+    }
+  }, [])
+
   return <Outlet />
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const { isThai, localePath } = useAppI18n()
   const status = isRouteErrorResponse(error) ? error.status : 500
   const message = isRouteErrorResponse(error)
     ? error.statusText || 'The requested page is unavailable.'
@@ -73,10 +110,10 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="error-page">
-      <p className="eyebrow">Error {status}</p>
-      <h1>Unable to render this page.</h1>
-      <p>{message}</p>
-      <a href="/">Return to mahirocoko/ui</a>
+      <p className="eyebrow">{isThai ? `ข้อผิดพลาด ${status}` : `Error ${status}`}</p>
+      <h1>{isThai ? 'เปิดหน้านี้ไม่ได้' : 'Unable to render this page.'}</h1>
+      <p>{isThai ? 'หน้านี้ไม่มีอยู่หรือเกิดข้อผิดพลาดระหว่างโหลดข้อมูล' : message}</p>
+      <a href={localePath('/')}>{isThai ? 'กลับไปที่ mahirocoko/ui' : 'Return to mahirocoko/ui'}</a>
     </main>
   )
 }

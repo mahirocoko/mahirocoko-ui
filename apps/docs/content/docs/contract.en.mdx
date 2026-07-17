@@ -1,0 +1,35 @@
+---
+title: Owned component contract
+description: The foundation-neutral API and behavior promised by the first vertical slice.
+---
+
+## Initial families
+
+- Button
+- TextField
+- Select
+- Dialog
+
+## Evidence-driven additions
+
+- Tabs
+- Collapsible
+
+The Docs workspace proved these two generic interaction contracts through direct Fumadocs Base UI source inspection and repeated app use. Their public APIs keep the same owned boundary: data or content in, normalized string/boolean callbacks out, one root class, and no leaked Base UI compound anatomy.
+
+## Rules
+
+The public surface uses native boolean names, string Select options, external validation errors, and controlled/uncontrolled value or open pairs. It does not expose primitive props, compound anatomy, polymorphic rendering, or foundation event types.
+
+Button keeps meaning and emphasis independent:
+
+```tsx
+<Button color="primary" variant="solid">Save changes</Button>
+<Button color="danger" variant="outlined">Remove member</Button>
+```
+
+Supported colors are `neutral`, `primary`, and `danger`; supported variants are `solid`, `outlined`, `filled`, and `text`.
+
+## Form ownership
+
+A retired Workspace Settings proof used a real React Router `Form` and route action. It established native serialization, pending navigation, and action-returned field errors as eligibility gates; it is historical evidence, not a live route. Current component contracts and usage are documented under [Components](/docs/components).

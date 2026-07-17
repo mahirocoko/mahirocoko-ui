@@ -1,0 +1,90 @@
+---
+title: TextField
+description: Labeled text input with controlled or uncontrolled value, support copy, and caller-owned validation.
+---
+
+## Usage
+
+### Purpose
+
+Use `TextField` for a single native text input with an owned label, optional support copy, adornments, and external validation state.
+
+### States
+
+<ComponentExample example="text-field-states" />
+
+The component supports normal, required, disabled, read-only, and invalid presentation. Validation remains caller-owned: provide `invalid` and `errorMessage` from application or form state.
+
+### Workspace usage
+
+`@mahirocoko/ui` is private and unpublished. Use it inside the workspace and load its stylesheet once; there is no public installation command.
+
+```tsx
+import { TextField } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function ProfileName() {
+  return (
+    <TextField
+      label="Display name"
+      name="displayName"
+      description="Shown to other workspace members."
+      autoComplete="name"
+      required
+    />
+  )
+}
+```
+
+## Reference
+
+### Public API
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | required | Accessible field label. |
+| `description` | `ReactNode` | — | Support text associated with the input. |
+| `errorMessage` | `ReactNode` | — | Validation copy; pair with `invalid` for external errors. |
+| `leading` | `ReactNode` | — | Content before the input. |
+| `trailing` | `ReactNode` | — | Content after the input. |
+| `name` | `string` | — | Native form field name. |
+| `form` | `string` | — | Associates the input with a form by ID. |
+| `type` | `HTMLInputTypeAttribute` | — | Native input type. |
+| `value` | `string` | — | Controlled value. |
+| `defaultValue` | `string` | — | Initial uncontrolled value. |
+| `onValueChange` | `(value: string) => void` | — | Receives the next string value. |
+| `placeholder` | `string` | — | Native placeholder; not a label replacement. |
+| `autoComplete` | `string` | — | Native autocomplete token. |
+| `inputMode` | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | — | Requested virtual keyboard mode. |
+| `required` | `boolean` | — | Applies native required semantics and required label styling. |
+| `disabled` | `boolean` | — | Disables the input. |
+| `readOnly` | `boolean` | — | Keeps the value focusable but not editable. |
+| `invalid` | `boolean` | — | Exposes invalid semantics and styling. |
+| `className` | `string` | — | Classes applied to the field root. |
+| `ref` | `Ref<HTMLInputElement>` | — | Ref to the native input. |
+
+The package also exports `ITextFieldProps` and `TextFieldComponent`.
+
+### Behavior
+
+Use either `value` with `onValueChange` for controlled state or `defaultValue` for uncontrolled state. With `name`, the current value participates in native `FormData`; `form` can associate it with a form outside its DOM subtree.
+
+`description` and a matching error are both associated with the input. `leading` and `trailing` are visual slots around the native input and do not alter its value.
+
+### Accessibility
+
+- `label` is required by the TypeScript contract and is programmatically associated with the input.
+- `required`, `disabled`, `readOnly`, and `invalid` reach the corresponding native or ARIA semantics.
+- Do not rely on placeholder text as the accessible name.
+- When an external submission returns an error, set `invalid`, provide `errorMessage`, and move focus in application code when appropriate.
+- Give interactive adornments their own labels and keyboard behavior; prefer decorative, non-interactive adornments otherwise.
+
+### Styling and theme
+
+TextField shares field label, support text, error, border, focus-ring, disabled, and read-only treatments with Select. Semantic surface, text, border, danger, and focus variables come from the active theme. `className` targets the field root; use it for layout or a deliberate local override rather than recreating field states.
+
+## Related
+
+Previous: [Button](/docs/components/button) · Next: [Select](/docs/components/select)
+
+See also [Owned component contract](/docs/contract).

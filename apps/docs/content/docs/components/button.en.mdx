@@ -1,0 +1,88 @@
+---
+title: Button
+description: Actions and native button semantics with owned color, emphasis, size, and pending states.
+---
+
+## Usage
+
+### Purpose
+
+Use `Button` for actions and native form submission. Color communicates intent, while variant communicates emphasis; the two axes are independent.
+
+### Variants
+
+<ComponentExample example="button-variants" />
+
+The supported matrix is three colors (`neutral`, `primary`, `danger`) by four variants (`solid`, `outlined`, `filled`, `text`). Sizes are `sm`, `md`, and `lg`.
+
+### States
+
+<ComponentExample example="button-states" />
+
+`pending` keeps the button focusable, sets busy and disabled accessibility state, replaces its visible content with a spinner and `pendingLabel`, and prevents click handling. It is distinct from native `disabled`.
+
+### Workspace usage
+
+`@mahirocoko/ui` is private and unpublished. Use it inside the workspace; do not add a public install step.
+
+```tsx
+import { Button } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function SaveAction({ saving }: { saving: boolean }) {
+  return (
+    <Button
+      type="submit"
+      color="primary"
+      variant="solid"
+      pending={saving}
+      pendingLabel="Saving"
+    >
+      Save changes
+    </Button>
+  )
+}
+```
+
+## Reference
+
+### Public API
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | required | Normal button content. Hidden while pending. |
+| `color` | `'neutral' \| 'primary' \| 'danger'` | `'neutral'` | Intent axis. |
+| `variant` | `'solid' \| 'outlined' \| 'filled' \| 'text'` | `'outlined'` | Emphasis axis. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size. |
+| `pending` | `boolean` | `false` | Prevents clicks and exposes busy state without native disabling. |
+| `pendingLabel` | `ReactNode` | `'Pending'` | Replaces `children` while pending. |
+| `disabled` | `boolean` | `false` | Applies native disabled behavior. |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type. |
+| `name` | `string` | — | Native form field name. |
+| `value` | `string` | — | Native submitted button value. |
+| `form` | `string` | — | Associates the button with a form by ID. |
+| `leading` | `ReactNode` | — | Content before the label. |
+| `trailing` | `ReactNode` | — | Content after the label. |
+| `className` | `string` | — | Classes applied to the button element. |
+| `ref` | `Ref<HTMLButtonElement>` | — | Ref to the button element. |
+| `onClick` | `() => void` | — | Called for an accepted click; no event argument is public. |
+
+The package also exports `BUTTON_COLORS`, `BUTTON_VARIANTS`, `BUTTON_SIZES`, and the corresponding `ButtonColor`, `ButtonVariant`, `ButtonSize`, `IButtonProps`, and `ButtonComponent` types.
+
+### Behavior and accessibility
+
+- The default `type="button"` avoids accidental form submission; set `type="submit"` deliberately.
+- Pending buttons expose `aria-busy="true"` and `aria-disabled="true"`, remain focusable, and suppress the click callback and default click action.
+- Disabled buttons use the native `disabled` attribute.
+- Keyboard focus receives a visible focus treatment. Leading, trailing, and spinner artwork should be decorative or carry its own appropriate semantics.
+- Keep `pendingLabel` specific enough to remain a useful accessible name, such as “Saving”.
+
+### Styling and theme
+
+The component reads semantic theme roles for neutral, primary, danger, focus, and on-color contrast. Use `color` and `variant` before reaching for `className`; caller utility classes can override matching internal utilities when a local exception is necessary. Motion is reduced under the user's reduced-motion preference, and forced-colors focus and disabled treatments are included.
+
+## Related
+
+Previous: [Components](/docs/components) · Next: [TextField](/docs/components/text-field)
+
+See also [Theme contract](/docs/theme).

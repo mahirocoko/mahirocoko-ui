@@ -1,28 +1,29 @@
 ---
-title: Foundation methodology
-description: The frozen product contract, evidence model, and decision sequence for mahirocoko/ui.
+title: แนวทางการวางรากฐาน
+description: ข้อตกลงของผลิตภัณฑ์ โมเดลหลักฐาน และลำดับการตัดสินใจของ mahirocoko/ui
 ---
 
-## Mission
+## เป้าหมาย
 
-`mahirocoko/ui` is a private quality layer for Mahiro's personal React web projects. Reusable behavior belongs in versioned packages; app-owned compositions remain source recipes.
+`mahirocoko/ui` เป็นชั้นควบคุมคุณภาพแบบ private สำหรับโปรเจกต์เว็บ React ส่วนตัวของ Mahiro พฤติกรรมที่นำกลับมาใช้ซ้ำได้ควรอยู่ใน package ที่มี version ส่วนการประกอบเป็นผลิตภัณฑ์ยังเป็นหน้าที่ของ app ที่เรียกใช้ จนกว่าจะมีการใช้งานซ้ำจริงที่ชี้ว่าควรย้ายเจ้าของ
 
-## Current milestone
+## milestone ปัจจุบัน
 
-The frozen comparison selected Base UI 1.6.0 and promoted the winner into `@mahirocoko/ui`. The rebuilt [component specimen](/specimen) and semantic color foundation passed their bounded foreground gate. The active product phase is now Docs App V1: build one coherent app-owned host before extracting more package surface.
+ผลเปรียบเทียบที่ล็อกไว้เลือก Base UI 1.6.0 และย้ายตัวเลือกที่ชนะเข้า `@mahirocoko/ui` หน้า component specimen ที่เลิกใช้แล้วกับรากฐาน semantic color ผ่าน foreground gate ตามขอบเขต ผลนั้นเก็บไว้เป็นหลักฐานย้อนหลัง ไม่ใช่เส้นทางเอกสารที่ใช้งานอยู่ ตอนนี้ผลิตภัณฑ์อยู่ในช่วง Docs App V1 โดยมีหน้าอ้างอิง [Components](/docs/components) ที่ตรงกับ component ทั้งหกกลุ่ม การตรวจ source ของ Fumadocs โดยตรงยืนยันว่า Tabs และ Collapsible เป็นส่วนที่ควรเติมใน package ทั้งคู่จึงอยู่ใน `@mahirocoko/ui` แทนที่จะสร้างซ้ำใน Docs
 
-## Documentation model
+## รูปแบบเอกสาร
 
-This application uses React Router Framework with file routing and Fumadocs Core/MDX. Its landing, shell, navigation, and working-surface composition may remain app-owned rather than dogfooding the package. Package components appear where they provide truthful examples or Lab evidence.
+แอปนี้ใช้ React Router Framework แบบ file routing ร่วมกับ Fumadocs Core/MDX ตัว app เป็นเจ้าของ landing, layout, page-tree data, search protocol, การประกอบ TOC, routing และ brand ส่วนพฤติกรรมทั่วไปควรอยู่ใน package เมื่อการใช้งานจริงและหลักฐานจาก source ที่เชื่อถือได้ยืนยันขอบเขตนั้น ตอนนี้ Docs ประกอบ interaction ของ Preview/Code, folder และ compact TOC ด้วย Tabs และ Collapsible จาก package
 
-## Decision order
+## ลำดับการตัดสินใจ
 
-1. Freeze the owned API and theme contract. — Done
-2. Implement and score equal independent foundation lanes. — Done
-3. Promote Base UI and delete the experimental lanes. — Done
-4. Review three rendered visual candidates. — Rejected; Mahiro selected Neither
-5. Rebuild and verify typography plus Button/TextField/Select/Dialog. — Automated gate passed
-6. Add the evidence-backed color roles and Button matrix. — Automated gate passed
-7. Receive Mahiro's foreground acceptance of the component/color specimen. — Done
-8. Build the app-owned Docs App front door and documentation workspace. — Active
-9. Extract only repeated patterns with a named non-Docs consumer. — Not established yet
+1. ล็อก API และ theme contract ที่เราเป็นเจ้าของ — เสร็จแล้ว
+2. สร้างและให้คะแนน foundation แต่ละทางอย่างอิสระด้วยเกณฑ์เดียวกัน — เสร็จแล้ว
+3. เลือก Base UI และลบสายทดลอง — เสร็จแล้ว
+4. รีวิว visual candidate ที่ render แล้วสามแบบ — ไม่ผ่าน; Mahiro เลือก Neither
+5. สร้างและตรวจ typography รวมถึง Button/TextField/Select/Dialog ใหม่ — ผ่าน automated gate
+6. เพิ่ม color role และ Button matrix ที่มีหลักฐานรองรับ — ผ่าน automated gate
+7. รับผลยืนยัน foreground สำหรับ component/color specimen จาก Mahiro — เสร็จแล้ว
+8. สร้างหน้าแรกและพื้นที่เอกสารของ Docs App — ผ่าน automated gate; รอ foreground review
+9. ตรวจ source จริงของ Fumadocs Base UI และย้ายส่วนทั่วไปที่พิสูจน์แล้วเข้า package — สร้าง Tabs และ Collapsible แล้ว
+10. ขยาย package เพิ่มเมื่อมีหลักฐานเรื่อง ownership ในระดับเดียวกันเท่านั้น — ยังไม่มีข้อสรุป

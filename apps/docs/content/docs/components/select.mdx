@@ -1,0 +1,92 @@
+---
+title: Select
+description: Control สำหรับเลือกค่าเดียว มี label, option ที่กำหนดด้วย data และรองรับ value กับ open state แบบ controlled
+---
+
+## การใช้งาน
+
+### ใช้เมื่อไร
+
+ใช้ `Select` เมื่อต้องเลือกค่า string หนึ่งค่าจากรายการที่มีขอบเขตชัดเจน Option เป็น data ธรรมดา application code จึงไม่ต้องพึ่ง primitive anatomy ภายใน
+
+### Options
+
+<ComponentExample example="select-options" />
+
+แต่ละ option ต้องมี `value` และ `label` แบบ string และเพิ่ม `description` หรือ `disabled` ได้ ส่ง option array เป็น readonly data ได้
+
+### สถานะ
+
+<ComponentExample example="select-states" />
+
+Select รองรับ field state แบบ required, disabled, read-only และ invalid รวมถึง value และ popup state แบบ controlled หรือ uncontrolled
+
+### วิธีใช้ใน workspace
+
+`@mahirocoko/ui` เป็น package แบบ private ที่ไม่ได้ publish ให้ใช้ภายใน workspace และโหลด stylesheet หนึ่งครั้ง ไม่มีคำสั่งติดตั้งแบบ public
+
+```tsx
+import { Select, type ISelectOption } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+const options = [
+  { value: 'small', label: 'Small', description: 'For compact teams' },
+  { value: 'large', label: 'Large' },
+] satisfies readonly ISelectOption[]
+
+export function WorkspaceSize() {
+  return <Select label="Workspace size" name="size" options={options} placeholder="Choose" />
+}
+```
+
+## อ้างอิง
+
+### Public API
+
+| Prop | Type | ค่าเริ่มต้น | หมายเหตุ |
+| --- | --- | --- | --- |
+| `options` | `readonly ISelectOption[]` | ต้องระบุ | ตัวเลือกที่กำหนดด้วย data |
+| `label` | `ReactNode` | ต้องระบุ | label ของ field ที่เข้าถึงได้ |
+| `description` | `ReactNode` | — | ข้อความช่วยเหลือที่เชื่อมกับ control |
+| `errorMessage` | `ReactNode` | — | validation message สำหรับ error จากภายนอก ให้ใช้คู่กับ `invalid` |
+| `placeholder` | `string` | — | ข้อความที่แสดงก่อนเลือกค่า |
+| `name` | `string` | — | ชื่อ field ที่ใช้ทำ native serialization |
+| `form` | `string` | — | ผูก control เข้ากับ form ผ่าน ID |
+| `value` | `string` | — | ค่าที่เลือกแบบ controlled |
+| `defaultValue` | `string` | — | ค่าเริ่มต้นที่เลือกแบบ uncontrolled |
+| `onValueChange` | `(value: string) => void` | — | รับค่า string ที่เลือกและไม่เป็น null |
+| `open` | `boolean` | — | popup state แบบ controlled |
+| `defaultOpen` | `boolean` | `false` | popup state เริ่มต้นแบบ uncontrolled |
+| `onOpenChange` | `(open: boolean) => void` | — | รับการเปลี่ยนแปลงของ popup state |
+| `required` | `boolean` | — | กำหนดให้ต้องเลือกค่า |
+| `disabled` | `boolean` | — | ปิดการใช้งาน control |
+| `readOnly` | `boolean` | — | ค่าปัจจุบันยัง focus ได้แต่เปลี่ยนไม่ได้ |
+| `invalid` | `boolean` | — | เผย invalid semantics และ style |
+| `className` | `string` | — | class ที่ใช้กับ root ของ field |
+| `ref` | `Ref<HTMLButtonElement>` | — | Ref ไปยัง combobox trigger |
+
+`ISelectOption` คือ `{ value: string; label: string; description?: string; disabled?: boolean }` และ package export `ISelectOption`, `ISelectProps` กับ `SelectComponent`
+
+### พฤติกรรม
+
+ใช้ `value` คู่กับ `onValueChange` สำหรับการเลือกแบบ controlled หรือใช้ `defaultValue` สำหรับแบบ uncontrolled ส่วน popup state ใช้รูปแบบเดียวกันผ่าน `open`, `defaultOpen` และ `onOpenChange` ค่าที่เลือกจะ serialize ภายใต้ `name` และ `form` ใช้ผูกเข้ากับ form ผ่าน ID ได้
+
+Option ที่ disabled ยังมองเห็นได้แต่เลือกไม่ได้ Select แบบ read-only จะเก็บค่าปัจจุบันไว้ เผย read-only combobox semantics และไม่เรียก `onValueChange` เมื่อพยายามเปลี่ยนค่า หลังเลือกด้วย keyboard แล้ว focus จะกลับไปที่ trigger
+
+### Accessibility
+
+- ต้องระบุ `label` เพื่อใช้เป็นชื่อของ combobox trigger
+- Keyboard interaction รองรับการเปิด เลื่อนไปตาม option และเลือกค่า
+- Trigger เผย invalid และ read-only semantics เมื่อตั้งค่าไว้
+- ใช้ค่า option ที่ไม่ซ้ำและคงที่ เขียน label ให้กระชับ ส่วน description ใช้เพิ่มบริบทแต่ไม่ควรเป็นข้อมูลเดียวที่แยกแต่ละตัวเลือกออกจากกัน
+- ใช้ `invalid` คู่กับ `errorMessage` ที่ช่วยแก้ปัญหาได้ และจัดการ focus หลัง submit ใน application code
+
+### Style และ theme
+
+Select ใช้ field และ control-frame token ร่วมกับ TextField ส่วน popup, option ที่ highlight, selected indicator, disabled option, focus ring และ error treatment ใช้ semantic theme variable `className` ชี้ไปที่ root ของ field โดย popup anatomy และ foundation state prop ไม่ใช่ public extension point
+
+## หน้าที่เกี่ยวข้อง
+
+ก่อนหน้า: [TextField](/docs/components/text-field) · ถัดไป: [Dialog](/docs/components/dialog)
+
+ดู [Theme contract](/docs/theme) เพิ่มเติม

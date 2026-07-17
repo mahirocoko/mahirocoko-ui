@@ -53,7 +53,7 @@ The proof field carries most of the product identity and credibility. It is not 
 ### Keep / Adapt / Reject
 
 - **Keep:** ruthless Home compression, immediate real component proof, artifact-led credibility, content-first mobile Docs.
-- **Adapt:** use one dominant executable system canvas rather than Shadcn's broad component masonry because mahirocoko/ui currently owns only four primitives plus theme/recipe evidence.
+- **Adapt:** use one dominant executable system canvas rather than Shadcn's broad component masonry. At audit time mahirocoko/ui owned four primitives; the later source-first correction added Tabs and Collapsible from proven Docs reuse pressure.
 - **Reject:** exact centered hero, monochrome palette, pill treatment, masonry geometry, copy, and public/open-source signals.
 - **Reference fit:** exemplary proof prioritization; near-miss for brand expression because direct imitation would erase mahirocoko/ui's ownership model.
 
@@ -178,15 +178,15 @@ One continuous bordered canvas, not a small card. It must use real current code/
 ```text
 Theme input / resolved roles
 → owned component behavior and states
-→ app-owned Workspace Settings recipe
+→ inspectable component documentation
 ```
 
 Required proof inside the field:
 
 - current primary/neutral/status role consequences;
 - real Button, TextField, Select, and Dialog interactions;
-- one compact Workspace Settings composition or direct truthful route transition;
-- clear links to Theme docs, Specimen, and recipe proof;
+- one compact live package interaction or direct truthful component transition;
+- clear links to Theme docs, Components catalog, and component reference pages;
 - private/not-public status without marketing metrics.
 
 Desktop may use an asymmetric grid. Mobile must preserve the field as a selected one- or two-column sequence; it may crop or defer secondary cells rather than stack every desktop panel.
@@ -197,15 +197,14 @@ A compact categorized directory replaces separate Ownership and Method chapters:
 
 - Theme — model, roles, runtime, export;
 - Components — Button, TextField, Select, Dialog;
-- Recipes — Workspace Settings;
-- Decisions/Lab — bake-off, color matrix, rejected candidates.
+- Decisions/Archive — bake-off, color matrix, rejected candidates.
 
 This is navigation with truthful availability, not a feature-card grid.
 
 ### 5. Restrained handoff and footer
 
 - Short private-foundation status.
-- Docs primary link, Lab secondary link.
+- Docs primary link, Components secondary link.
 - No oversized colored CTA slab or second marketing thesis.
 
 Expected target: roughly `1800–2600px` desktop rather than a multi-chapter marketing page. Mobile length may be larger, but secondary proof must be selectively collapsed instead of mechanically stacked.

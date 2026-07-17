@@ -34,7 +34,7 @@ Local, ignored artifacts are generated under `.agent-state/artifacts/specimen/`:
 - `specimen-dark-desktop.png`
 - `specimen-forced-colors.png`
 
-The acceptance surface is `/specimen`.
+The original acceptance surface was `/specimen`. Mahiro retired that live route on 2026-07-17 after approving migration of its useful rendered gates into `/components` and `/docs/components/*`; the artifact packet below remains historical evidence.
 
 ## Automated evidence
 
@@ -70,4 +70,4 @@ The final independent UI review returned **minor fixes with no blockers**. Its t
 
 ## Acceptance boundary
 
-This gate does not promote a whole-surface visual direction. Mahiro later accepted the bounded component/color direction and chose a docs-first strategy: the Docs App may use app-owned UI, while this specimen remains package evidence. Round 1 A/B/C remains rejected evidence.
+This gate does not promote a whole-surface visual direction. Mahiro later accepted the bounded component/color direction and chose a docs-first strategy: the Docs App may use app-owned UI, while this retained record remains package evidence after the live Specimen route was retired. Round 1 A/B/C remains rejected evidence.

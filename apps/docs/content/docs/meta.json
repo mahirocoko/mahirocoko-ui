@@ -1,3 +1,12 @@
 {
-  "pages": ["index", "contract", "theme", "results", "component-specimen", "visual-candidates"]
+  "pages": [
+    "---เริ่มต้นใช้งาน---",
+    "index",
+    "components",
+    "contract",
+    "theme",
+    "---หลักฐาน---",
+    "results",
+    "visual-candidates"
+  ]
 }

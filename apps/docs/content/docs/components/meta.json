@@ -1,0 +1,4 @@
+{
+  "title": "คอมโพเนนต์",
+  "pages": ["index", "button", "text-field", "select", "dialog", "tabs", "collapsible"]
+}

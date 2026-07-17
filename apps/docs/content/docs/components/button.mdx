@@ -1,0 +1,88 @@
+---
+title: Button
+description: Action และ native button semantics พร้อมสี ระดับการเน้น ขนาด และสถานะ pending ที่เราดูแล
+---
+
+## การใช้งาน
+
+### ใช้เมื่อไร
+
+ใช้ `Button` สำหรับ action และการ submit native form สีสื่อเจตนา ส่วน variant สื่อระดับการเน้น ทั้งสองแกนแยกจากกัน
+
+### Variants
+
+<ComponentExample example="button-variants" />
+
+รูปแบบที่รองรับประกอบด้วยสามสี (`neutral`, `primary`, `danger`) คูณสี่ variant (`solid`, `outlined`, `filled`, `text`) ขนาดมี `sm`, `md` และ `lg`
+
+### สถานะ
+
+<ComponentExample example="button-states" />
+
+`pending` ทำให้ button ยัง focus ได้ ตั้ง accessibility state เป็น busy และ disabled แทนเนื้อหาที่มองเห็นด้วย spinner และ `pendingLabel` พร้อมป้องกันการจัดการ click สถานะนี้ต่างจาก native `disabled`
+
+### วิธีใช้ใน workspace
+
+`@mahirocoko/ui` เป็น package แบบ private ที่ไม่ได้ publish ให้ใช้ภายใน workspace โดยไม่ต้องเพิ่มขั้นตอนติดตั้งแบบ public
+
+```tsx
+import { Button } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function SaveAction({ saving }: { saving: boolean }) {
+  return (
+    <Button
+      type="submit"
+      color="primary"
+      variant="solid"
+      pending={saving}
+      pendingLabel="Saving"
+    >
+      Save changes
+    </Button>
+  )
+}
+```
+
+## อ้างอิง
+
+### Public API
+
+| Prop | Type | ค่าเริ่มต้น | หมายเหตุ |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | ต้องระบุ | เนื้อหาปกติของ button และจะซ่อนเมื่อ pending |
+| `color` | `'neutral' \| 'primary' \| 'danger'` | `'neutral'` | แกนที่สื่อเจตนา |
+| `variant` | `'solid' \| 'outlined' \| 'filled' \| 'text'` | `'outlined'` | แกนที่สื่อระดับการเน้น |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | ขนาด control |
+| `pending` | `boolean` | `false` | ป้องกัน click และเผย busy state โดยไม่ใช้ native disabled |
+| `pendingLabel` | `ReactNode` | `'Pending'` | ใช้แทน `children` ระหว่าง pending |
+| `disabled` | `boolean` | `false` | ใช้พฤติกรรม native disabled |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | native button type |
+| `name` | `string` | — | ชื่อ field ของ native form |
+| `value` | `string` | — | ค่าของ button ที่ส่งไปกับ form |
+| `form` | `string` | — | ผูก button เข้ากับ form ผ่าน ID |
+| `leading` | `ReactNode` | — | เนื้อหาก่อน label |
+| `trailing` | `ReactNode` | — | เนื้อหาหลัง label |
+| `className` | `string` | — | class ที่ใช้กับ button element |
+| `ref` | `Ref<HTMLButtonElement>` | — | Ref ไปยัง button element |
+| `onClick` | `() => void` | — | เรียกเมื่อ click ผ่านเงื่อนไข โดย public API ไม่ส่ง event argument |
+
+Package ยัง export `BUTTON_COLORS`, `BUTTON_VARIANTS`, `BUTTON_SIZES` และ type ที่เกี่ยวข้อง ได้แก่ `ButtonColor`, `ButtonVariant`, `ButtonSize`, `IButtonProps` และ `ButtonComponent`
+
+### พฤติกรรมและ accessibility
+
+- ค่าเริ่มต้น `type="button"` ป้องกันการ submit form โดยไม่ตั้งใจ เมื่อต้องการ submit ให้กำหนด `type="submit"` โดยตรง
+- Button ที่ pending จะเผย `aria-busy="true"` และ `aria-disabled="true"` แต่ยัง focus ได้ พร้อมระงับ click callback และ default click action
+- Button ที่ disabled ใช้ native `disabled` attribute
+- เมื่อ focus ด้วย keyboard จะมี focus treatment ที่มองเห็นได้ ภาพใน leading, trailing และ spinner ควรเป็น decorative หรือมี semantics ที่เหมาะสมของตัวเอง
+- ตั้ง `pendingLabel` ให้เจาะจงพอที่จะเป็น accessible name ที่มีประโยชน์ เช่น “Saving”
+
+### Style และ theme
+
+Component อ่าน semantic theme role สำหรับ neutral, primary, danger, focus และ contrast แบบ on-color ควรใช้ `color` กับ `variant` ก่อน `className` หากจำเป็นต้องมีข้อยกเว้นเฉพาะจุด utility class จาก caller สามารถ override internal utility ที่ตรงกันได้ Motion จะลดลงตาม reduced-motion preference ของผู้ใช้ และมี treatment สำหรับ focus กับ disabled ใน forced colors ให้แล้ว
+
+## หน้าที่เกี่ยวข้อง
+
+ก่อนหน้า: [Components](/docs/components) · ถัดไป: [TextField](/docs/components/text-field)
+
+ดู [Theme contract](/docs/theme) เพิ่มเติม

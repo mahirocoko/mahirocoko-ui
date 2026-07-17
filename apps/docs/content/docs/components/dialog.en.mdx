@@ -1,0 +1,95 @@
+---
+title: Dialog
+description: A focused modal surface with owned trigger composition, controlled open state, and explicit dismissal policy.
+---
+
+## Usage
+
+### Purpose
+
+Use `Dialog` for focused work that must temporarily contain attention. Supply the trigger, title, optional supporting content, and an explicit footer when the task needs actions.
+
+### Basic dialog
+
+<ComponentExample example="dialog-basic" />
+
+A string or other node passed as `trigger` is wrapped in the package Button. Passing an owned `Button` uses that element directly rather than nesting buttons.
+
+### Dismissal policy
+
+<ComponentExample example="dialog-policy" />
+
+Dialogs are dismissible by default. Set `dismissible={false}` only when outside press and Escape must not close the task; provide a clear completion or cancel action through a footer render function so the dialog is not a dead end.
+
+### Workspace usage
+
+`@mahirocoko/ui` is private and unpublished. Use it inside the workspace and load its stylesheet once; there is no public installation command.
+
+```tsx
+import { Button, Dialog } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function DeleteWorkspaceDialog() {
+  return (
+    <Dialog
+      trigger={<Button color="danger" variant="outlined">Delete workspace</Button>}
+      title="Delete workspace?"
+      description="This action cannot be undone."
+      body={<p>Projects and member access will be removed.</p>}
+      footer={({ close }) => (
+        <>
+          <Button onClick={close}>Cancel</Button>
+          <Button color="danger" variant="solid">Delete workspace</Button>
+        </>
+      )}
+    />
+  )
+}
+```
+
+## Reference
+
+### Public API
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `trigger` | `ReactNode` | required | Owned Button or content wrapped in the default Button. |
+| `title` | `ReactNode` | required | Accessible dialog title. |
+| `description` | `ReactNode` | — | Supporting dialog description. |
+| `body` | `ReactNode` | — | Scrollable main content region. |
+| `footer` | `ReactNode \| (({ close }) => ReactNode)` | — | Actions or a render function receiving `close(): void`. |
+| `open` | `boolean` | — | Controlled open state. |
+| `defaultOpen` | `boolean` | — | Initial uncontrolled open state. |
+| `onOpenChange` | `(open: boolean) => void` | — | Receives accepted open-state changes. |
+| `dismissible` | `boolean` | `true` | Controls close button, outside-press dismissal, and Escape dismissal. |
+| `closeLabel` | `string` | `'Close dialog'` | Accessible close-button label for app-level localization. |
+| `className` | `string` | — | Classes applied to the dialog popup. |
+| `ref` | `Ref<HTMLDivElement>` | — | Ref to the dialog popup element. |
+
+The package also exports `IDialogFooterContext`, `DialogFooter`, `IDialogProps`, and `DialogComponent`.
+
+### Behavior
+
+Use `open` with `onOpenChange` for controlled state or `defaultOpen` for an uncontrolled initial state. The callback reports only the next boolean state; dismissal reasons are not part of the public contract.
+
+With the default policy, the close button, Escape, and outside press may close the dialog. With `dismissible={false}`, the close button is omitted and Escape and outside press are cancelled. A footer render function receives the owned imperative `close` callback for explicit completion or cancellation.
+
+The portal mounts inside the nearest ancestor carrying `data-mahiro-theme` when one exists, preserving a scoped theme for the overlay content.
+
+### Accessibility
+
+- `title` names the dialog and `description` supplies its accessible description.
+- Focus is contained while open and returns to the trigger after dismissal.
+- The default close control is labeled “Close dialog” and can be localized with `closeLabel`.
+- Non-dismissible dialogs must include an obvious keyboard-accessible exit or completion action.
+- Keep destructive consequences in visible copy, and place the safer action before the destructive action in reading order when appropriate.
+
+### Styling and theme
+
+The popup is a bounded modal surface with a scrollable body and responsive footer. On narrow screens it uses bottom-attached geometry; larger screens use a centered rounded surface. Overlay, surface, border, text, shadow, focus, and motion treatments come from the active theme, including reduced-motion behavior. `className` targets the popup, not the trigger or portal.
+
+## Related
+
+Previous: [Select](/docs/components/select) · Next: [Tabs](/docs/components/tabs)
+
+See also [Foundation result](/docs/results).

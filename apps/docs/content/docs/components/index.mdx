@@ -1,0 +1,42 @@
+---
+title: Components
+description: ข้อตกลงในเอกสารสำหรับ component ทั้งหกกลุ่มของ mahirocoko/ui ที่ใช้ภายใน
+---
+
+## กลุ่ม component
+
+ตอนนี้ `@mahirocoko/ui` ดูแล component หกกลุ่ม:
+
+- [Button](/docs/components/button) — action, การ submit form และสถานะ pending
+- [TextField](/docs/components/text-field) — text input ที่มี label, ข้อความช่วยเหลือ และ validation message
+- [Select](/docs/components/select) — control สำหรับเลือกข้อมูลที่กำหนดด้วย data
+- [Dialog](/docs/components/dialog) — modal สำหรับงานที่ต้องจดจ่อ พร้อมนโยบายการปิดที่ชัดเจน
+- [Tabs](/docs/components/tabs) — view ระดับเดียวกันที่กำหนดด้วย data และเลือกผ่าน keyboard ได้ครบ
+- [Collapsible](/docs/components/collapsible) — เนื้อหาเสริมที่กำหนดนโยบายการเปิดปิดได้
+
+หน้าเหล่านี้อธิบาย React contract ที่ package เป็นเจ้าของ ส่วน behavior foundation ถูกซ่อนไว้โดยตั้งใจ ผู้ใช้ package ควรเรียก export ด้านล่างแทน primitive, prop, event หรือ compound anatomy ที่ผูกกับ foundation
+
+## วิธีใช้ใน workspace
+
+`@mahirocoko/ui` เป็น workspace package แบบ private ที่ไม่ได้ publish ให้เรียกใช้จากโปรเจกต์อื่นใน workspace เดียวกัน จึงไม่มีคำสั่งติดตั้งแบบ public
+
+เรียก component จาก package root แล้วโหลด stylesheet หนึ่งครั้งที่ entry point ของ application:
+
+```tsx
+import { Button, Collapsible, Dialog, Select, Tabs, TextField } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+```
+
+Package ประกาศ React และ React DOM เป็น peer dependency ส่วน style ใช้ตัวแปรจาก mahirocoko theme และมีค่าเริ่มต้นของ component รวมอยู่แล้ว
+
+## รูปแบบของ contract
+
+- ค่าแบบ controlled ใช้ `value` คู่กับ `onValueChange` ส่วนค่าแบบ uncontrolled เริ่มด้วย `defaultValue`
+- สถานะเปิดแบบ controlled ใช้ `open` คู่กับ `onOpenChange` ส่วนแบบ uncontrolled เริ่มด้วย `defaultOpen`
+- ฝั่ง caller เป็นเจ้าของ validation ผ่าน `invalid` และ `errorMessage`
+- `className` เป็นช่องทางสำหรับปรับ style ไม่ใช่สิ่งทดแทนพฤติกรรมของ component
+- Ref ชี้ไปยัง DOM element หลักของ component
+
+## อ่านต่อ
+
+เริ่มจาก [Button](/docs/components/button) หรือดูภาพรวมที่ [ข้อตกลงของ component ที่เราดูแล](/docs/contract)

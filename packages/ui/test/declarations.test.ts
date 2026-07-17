@@ -19,7 +19,9 @@ describe('public declarations', () => {
 
     for (const file of files) {
       const declaration = await readFile(file, 'utf8')
-      expect(declaration).not.toMatch(/@base-ui|BaseUI|BaseSelect|BaseDialog|BaseButton/)
+      expect(declaration).not.toMatch(
+        /@base-ui|BaseUI|BaseSelect|BaseDialog|BaseButton|BaseTabs|BaseCollapsible/,
+      )
     }
   })
 })

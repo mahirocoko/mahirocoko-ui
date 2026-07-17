@@ -1,0 +1,77 @@
+---
+title: Tabs
+description: การเลือก view ที่กำหนดด้วย data พร้อม keyboard navigation, orientation และพฤติกรรมของ item ที่ disabled
+---
+
+## การใช้งาน
+
+### ใช้เมื่อไร
+
+ใช้ `Tabs` เมื่อมี view ระดับเดียวกันหลายรายการอยู่ในพื้นที่เดียว และควร active ครั้งละหนึ่งรายการ Package ดูแลการย้าย focus ความสัมพันธ์ระหว่าง tab กับ panel ค่า fallback ของการเลือก และ value แบบ controlled หรือ uncontrolled
+
+### การเลือกและสถานะ
+
+<ComponentExample example="tabs-states" />
+
+ปุ่มลูกศรจะย้ายและ active tab ตาม orientation ที่กำหนด Item ที่ disabled ยังคงเลือกไม่ได้ ส่วนค่าเริ่มต้นที่ผิด ไม่มีอยู่ หรือชี้ไปยัง item ที่ disabled จะ fallback ไปยัง item แรกที่ใช้งานได้
+
+### วิธีใช้ใน workspace
+
+`Tabs` ใช้ item contract ที่กำหนดด้วย data แทนการเปิด compound anatomy ของ Base UI
+
+```tsx
+import { Tabs } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function SettingsTabs() {
+  return (
+    <Tabs
+      label="Settings section"
+      items={[
+        { value: 'profile', label: 'Profile', content: <ProfileSettings /> },
+        {
+          value: 'notifications',
+          label: 'Notifications',
+          content: <NotificationSettings />,
+        },
+      ]}
+    />
+  )
+}
+```
+
+## อ้างอิง
+
+### Public API
+
+| Prop | Type | ค่าเริ่มต้น | หมายเหตุ |
+| --- | --- | --- | --- |
+| `items` | `readonly ITabItem[]` | ต้องระบุ | label, value, content และ disabled state ตามต้องการ เรียงตามลำดับ tab |
+| `label` | `string` | ต้องระบุ | accessible name ของ tab list |
+| `value` | `string` | — | ค่าที่เลือกแบบ controlled |
+| `defaultValue` | `string` | item แรกที่ใช้งานได้ | ค่าเริ่มต้นที่เลือกแบบ uncontrolled |
+| `onValueChange` | `(value: string) => void` | — | เรียกด้วยค่าที่เลือกหลัง normalize แล้ว |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | ควบคุม layout และทิศทางปุ่มลูกศร |
+| `className` | `string` | — | class ที่ใช้กับ root element |
+| `ref` | `Ref<HTMLDivElement>` | — | Ref ไปยัง root element |
+
+`ITabItem` ประกอบด้วย `value`, `label`, `content` และ `disabled` ตามต้องการ
+
+### พฤติกรรมและ accessibility
+
+- Tab list มี accessible name จาก `label` เสมอ
+- รายการแนวนอนใช้ Left และ Right ส่วนแนวตั้งใช้ Up และ Down ขณะที่ Home และ End ใช้ย้ายไปยังขอบรายการ
+- การเลือกจะตาม keyboard focus เพื่อคงพฤติกรรม Preview/Code ที่เอกสารชุดนี้ใช้
+- Tab ที่ disabled เผย disabled semantics และ active panel ไม่ได้
+- Panel ที่ inactive จะ unmount จึงไม่ควรใช้ Tabs เก็บ application state แบบซ่อนและคงอยู่
+- Caller แบบ controlled เป็นเจ้าของ `value` ส่วนแบบ uncontrolled ระบุ `defaultValue` ได้
+
+### Style และ theme
+
+Root, list, tab และ panel มี class `mk-tabs*` ที่คงที่ โดยยังซ่อน type ของ Base UI ไว้ Default surface ใช้ semantic role สำหรับ border, surface, text, focus, disabled และ accent ฝั่งผลิตภัณฑ์ปรับ style ผ่าน hook ที่คงที่เหล่านี้ได้โดยไม่เปลี่ยนพฤติกรรม
+
+## หน้าที่เกี่ยวข้อง
+
+ก่อนหน้า: [Dialog](/docs/components/dialog) · ถัดไป: [Collapsible](/docs/components/collapsible)
+
+ดู [Theme contract](/docs/theme) เพิ่มเติม

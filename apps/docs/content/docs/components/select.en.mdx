@@ -1,0 +1,92 @@
+---
+title: Select
+description: A labeled single-value choice control with data-owned options and controlled value and open state.
+---
+
+## Usage
+
+### Purpose
+
+Use `Select` when a person must choose one string value from a bounded list. Options are plain data, so application code does not depend on private primitive anatomy.
+
+### Options
+
+<ComponentExample example="select-options" />
+
+Each option has a required string `value` and `label`, plus optional `description` and `disabled` fields. Option arrays are accepted as readonly data.
+
+### States
+
+<ComponentExample example="select-states" />
+
+Select supports required, disabled, read-only, and invalid field states, plus controlled or uncontrolled value and popup state.
+
+### Workspace usage
+
+`@mahirocoko/ui` is private and unpublished. Use it inside the workspace and load its stylesheet once; there is no public installation command.
+
+```tsx
+import { Select, type ISelectOption } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+const options = [
+  { value: 'small', label: 'Small', description: 'For compact teams' },
+  { value: 'large', label: 'Large' },
+] satisfies readonly ISelectOption[]
+
+export function WorkspaceSize() {
+  return <Select label="Workspace size" name="size" options={options} placeholder="Choose" />
+}
+```
+
+## Reference
+
+### Public API
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `options` | `readonly ISelectOption[]` | required | Data-owned choices. |
+| `label` | `ReactNode` | required | Accessible field label. |
+| `description` | `ReactNode` | — | Support text associated with the control. |
+| `errorMessage` | `ReactNode` | — | Validation copy; pair with `invalid` for external errors. |
+| `placeholder` | `string` | — | Copy shown before a value is selected. |
+| `name` | `string` | — | Form field name used for native serialization. |
+| `form` | `string` | — | Associates the control with a form by ID. |
+| `value` | `string` | — | Controlled selected value. |
+| `defaultValue` | `string` | — | Initial uncontrolled selected value. |
+| `onValueChange` | `(value: string) => void` | — | Receives a selected non-null string value. |
+| `open` | `boolean` | — | Controlled popup state. |
+| `defaultOpen` | `boolean` | `false` | Initial uncontrolled popup state. |
+| `onOpenChange` | `(open: boolean) => void` | — | Receives popup state changes. |
+| `required` | `boolean` | — | Marks the choice as required. |
+| `disabled` | `boolean` | — | Disables the control. |
+| `readOnly` | `boolean` | — | Keeps the current selection focusable without allowing changes. |
+| `invalid` | `boolean` | — | Exposes invalid semantics and styling. |
+| `className` | `string` | — | Classes applied to the field root. |
+| `ref` | `Ref<HTMLButtonElement>` | — | Ref to the combobox trigger. |
+
+`ISelectOption` is `{ value: string; label: string; description?: string; disabled?: boolean }`. The package exports `ISelectOption`, `ISelectProps`, and `SelectComponent`.
+
+### Behavior
+
+Use `value` with `onValueChange` for a controlled selection or `defaultValue` for an uncontrolled one. Popup state follows the same pattern with `open`, `defaultOpen`, and `onOpenChange`. A selected value serializes under `name`, and `form` can associate it with a form by ID.
+
+Disabled options remain visible but cannot be selected. Read-only Select keeps its current value, exposes read-only combobox semantics, and does not call `onValueChange` for attempted changes. After keyboard selection, focus returns to the trigger.
+
+### Accessibility
+
+- `label` is required and names the combobox trigger.
+- Keyboard interaction supports opening, moving through options, and selecting a choice.
+- The trigger exposes invalid and read-only semantics when requested.
+- Use unique, stable option values. Keep labels concise; descriptions add context but should not carry the only distinguishing information.
+- Pair `invalid` with useful `errorMessage` copy and manage submission focus in application code.
+
+### Styling and theme
+
+Select shares field and control-frame tokens with TextField. Its popup, highlighted option, selected indicator, disabled option, focus ring, and error treatment use semantic theme variables. `className` targets the field root; popup anatomy and foundation state props are not public extension points.
+
+## Related
+
+Previous: [TextField](/docs/components/text-field) · Next: [Dialog](/docs/components/dialog)
+
+See also [Theme contract](/docs/theme).

@@ -1,0 +1,95 @@
+---
+title: Dialog
+description: Modal สำหรับงานที่ต้องจดจ่อ รองรับ trigger ที่กำหนดเอง open state แบบ controlled และนโยบายการปิดที่เราดูแล
+---
+
+## การใช้งาน
+
+### ใช้เมื่อไร
+
+ใช้ `Dialog` กับงานที่ต้องดึงความสนใจไว้ชั่วคราว ระบุ trigger, title, เนื้อหาเสริมตามต้องการ และ footer ที่ชัดเจนเมื่องานนั้นมี action
+
+### Dialog พื้นฐาน
+
+<ComponentExample example="dialog-basic" />
+
+เมื่อส่ง string หรือ node อื่นผ่าน `trigger` package จะครอบด้วย Button แต่ถ้าส่ง `Button` ของ package เข้ามา จะใช้ element นั้นโดยตรงเพื่อไม่ให้ button ซ้อนกัน
+
+### นโยบายการปิด
+
+<ComponentExample example="dialog-policy" />
+
+ค่าเริ่มต้นของ Dialog อนุญาตให้ปิดได้ ตั้ง `dismissible={false}` เฉพาะเมื่องานนั้นห้ามปิดด้วยการกดด้านนอกหรือ Escape และต้องมี action สำหรับทำงานให้เสร็จหรือยกเลิกผ่าน footer render function เพื่อไม่ให้ผู้ใช้ติดอยู่ใน dialog
+
+### วิธีใช้ใน workspace
+
+`@mahirocoko/ui` เป็น package แบบ private ที่ไม่ได้ publish ให้ใช้ภายใน workspace และโหลด stylesheet หนึ่งครั้ง ไม่มีคำสั่งติดตั้งแบบ public
+
+```tsx
+import { Button, Dialog } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function DeleteWorkspaceDialog() {
+  return (
+    <Dialog
+      trigger={<Button color="danger" variant="outlined">Delete workspace</Button>}
+      title="Delete workspace?"
+      description="This action cannot be undone."
+      body={<p>Projects and member access will be removed.</p>}
+      footer={({ close }) => (
+        <>
+          <Button onClick={close}>Cancel</Button>
+          <Button color="danger" variant="solid">Delete workspace</Button>
+        </>
+      )}
+    />
+  )
+}
+```
+
+## อ้างอิง
+
+### Public API
+
+| Prop | Type | ค่าเริ่มต้น | หมายเหตุ |
+| --- | --- | --- | --- |
+| `trigger` | `ReactNode` | ต้องระบุ | Button ของ package หรือเนื้อหาที่จะครอบด้วย Button เริ่มต้น |
+| `title` | `ReactNode` | ต้องระบุ | title ของ dialog ที่เข้าถึงได้ |
+| `description` | `ReactNode` | — | คำอธิบายเสริมของ dialog |
+| `body` | `ReactNode` | — | พื้นที่เนื้อหาหลักที่ scroll ได้ |
+| `footer` | `ReactNode \| (({ close }) => ReactNode)` | — | Action หรือ render function ที่รับ `close(): void` |
+| `open` | `boolean` | — | open state แบบ controlled |
+| `defaultOpen` | `boolean` | — | open state เริ่มต้นแบบ uncontrolled |
+| `onOpenChange` | `(open: boolean) => void` | — | รับการเปลี่ยน open state ที่ยอมรับแล้ว |
+| `dismissible` | `boolean` | `true` | ควบคุมปุ่มปิด การปิดด้วยการกดด้านนอก และการกด Escape |
+| `closeLabel` | `string` | `'Close dialog'` | accessible label ของปุ่มปิด ใช้ปรับข้อความตามภาษาของ app |
+| `className` | `string` | — | class ที่ใช้กับ popup ของ dialog |
+| `ref` | `Ref<HTMLDivElement>` | — | Ref ไปยัง popup element ของ dialog |
+
+Package ยัง export `IDialogFooterContext`, `DialogFooter`, `IDialogProps` และ `DialogComponent`
+
+### พฤติกรรม
+
+ใช้ `open` คู่กับ `onOpenChange` สำหรับ controlled state หรือ `defaultOpen` สำหรับสถานะเริ่มต้นแบบ uncontrolled callback จะรายงานเฉพาะ boolean state ถัดไป โดยเหตุผลที่ปิดไม่ได้เป็นส่วนหนึ่งของ public contract
+
+เมื่อใช้นโยบายเริ่มต้น ปุ่มปิด Escape และการกดด้านนอกสามารถปิด dialog ได้ เมื่อใช้ `dismissible={false}` ปุ่มปิดจะไม่แสดงและการกด Escape หรือด้านนอกจะถูกยกเลิก footer render function จะได้รับ imperative `close` callback ของ package สำหรับจบหรือยกเลิกงานโดยตรง
+
+Portal จะ mount ภายใน ancestor ที่ใกล้ที่สุดซึ่งมี `data-mahiro-theme` หากมีอยู่ เพื่อรักษา scoped theme ของเนื้อหา overlay
+
+### Accessibility
+
+- `title` ใช้ตั้งชื่อ dialog และ `description` เป็น accessible description
+- ระหว่างเปิด focus จะอยู่ภายใน dialog และกลับไปยัง trigger หลังปิด
+- ปุ่มปิดเริ่มต้นมี label ว่า “Close dialog” และเปลี่ยนตามภาษาของ app ได้ผ่าน `closeLabel`
+- Dialog ที่ปิดเองไม่ได้ต้องมีทางออกหรือ action จบงานที่เห็นชัดและใช้ keyboard ได้
+- แสดงผลกระทบของ action ที่ทำลายข้อมูลไว้ในข้อความ และควรวาง action ที่ปลอดภัยกว่าก่อน action ที่ทำลายข้อมูลตามลำดับการอ่านเมื่อเหมาะสม
+
+### Style และ theme
+
+Popup เป็น modal surface ที่มีขอบเขต มี body ที่ scroll ได้และ footer แบบ responsive บนหน้าจอแคบจะติดด้านล่าง ส่วนหน้าจอใหญ่จะแสดงเป็น surface มุมโค้งตรงกลาง Overlay, surface, border, text, shadow, focus และ motion treatment มาจาก theme ที่ใช้งานอยู่ รวมถึงพฤติกรรม reduced motion `className` ชี้ไปที่ popup ไม่ใช่ trigger หรือ portal
+
+## หน้าที่เกี่ยวข้อง
+
+ก่อนหน้า: [Select](/docs/components/select) · ถัดไป: [Tabs](/docs/components/tabs)
+
+ดู [ผลการเลือก foundation](/docs/results) เพิ่มเติม

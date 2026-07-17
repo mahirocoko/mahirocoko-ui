@@ -1,0 +1,77 @@
+---
+title: Tabs
+description: Data-owned view selection with complete keyboard navigation, orientation, and disabled-item behavior.
+---
+
+## Usage
+
+### Purpose
+
+Use `Tabs` when several peer views share one region and only one view should be active at a time. The package owns focus movement, tab and panel relationships, selection fallback, and controlled or uncontrolled value behavior.
+
+### Selection and states
+
+<ComponentExample example="tabs-states" />
+
+Arrow keys move and activate tabs in the declared orientation. Disabled items remain unavailable, and an invalid, missing, or disabled initial value falls back to the first enabled item.
+
+### Workspace usage
+
+`Tabs` uses a data-owned item contract rather than exposing Base UI compound anatomy.
+
+```tsx
+import { Tabs } from '@mahirocoko/ui'
+import '@mahirocoko/ui/styles.css'
+
+export function SettingsTabs() {
+  return (
+    <Tabs
+      label="Settings section"
+      items={[
+        { value: 'profile', label: 'Profile', content: <ProfileSettings /> },
+        {
+          value: 'notifications',
+          label: 'Notifications',
+          content: <NotificationSettings />,
+        },
+      ]}
+    />
+  )
+}
+```
+
+## Reference
+
+### Public API
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `readonly ITabItem[]` | required | Ordered tab labels, values, content, and optional disabled state. |
+| `label` | `string` | required | Accessible name for the tab list. |
+| `value` | `string` | — | Controlled selected value. |
+| `defaultValue` | `string` | first enabled | Initial uncontrolled selected value. |
+| `onValueChange` | `(value: string) => void` | — | Called with the normalized selected value. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Controls layout and arrow-key direction. |
+| `className` | `string` | — | Classes applied to the root element. |
+| `ref` | `Ref<HTMLDivElement>` | — | Ref to the root element. |
+
+`ITabItem` contains `value`, `label`, `content`, and optional `disabled`.
+
+### Behavior and accessibility
+
+- The tab list always has the accessible name supplied through `label`.
+- Horizontal lists use Left and Right; vertical lists use Up and Down. Home and End move to the boundaries.
+- Selection follows keyboard focus, preserving the Preview/Code behavior used by this documentation.
+- Disabled tabs expose disabled semantics and cannot activate their panel.
+- Inactive panels unmount, so do not use Tabs as hidden persistent application state.
+- Controlled callers own `value`; uncontrolled callers may provide `defaultValue`.
+
+### Styling and theme
+
+The root, list, tab, and panel expose stable `mk-tabs*` classes while keeping Base UI types private. Default surfaces use semantic border, surface, text, focus, disabled, and accent roles. Product compositions may restyle those stable hooks without changing behavior.
+
+## Related
+
+Previous: [Dialog](/docs/components/dialog) · Next: [Collapsible](/docs/components/collapsible)
+
+See also [Theme contract](/docs/theme).

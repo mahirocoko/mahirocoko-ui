@@ -1,18 +1,18 @@
 ---
-title: Theme contract
-description: Global, semantic, and component tokens with runtime application and deterministic exports.
+title: ข้อตกลงของ theme
+description: Global, semantic และ component token พร้อมการใช้ตอน runtime และ export ที่ให้ผลแน่นอน
 ---
 
-## Canonical source
+## source หลัก
 
-Typed JSON overrides are canonical. Runtime variables, TypeScript configuration, and CSS are deterministic projections. Authored semantic values are exported exactly as selected.
+Typed JSON override คือ source หลัก ส่วน runtime variable, TypeScript configuration และ CSS เป็นผลลัพธ์ที่สร้างซ้ำได้แน่นอน ค่า semantic ที่กำหนดไว้จะถูก export ตามค่าที่เลือกโดยไม่ดัดแปลง
 
-## Layers
+## ชั้นของ theme
 
-Light and dark own separate semantic maps. Every color family owns base, hover, active, on-color, subtle, border, and text outputs per mode. Authored values are authoritative; Global seeds derive only missing fallback roles. Contrast diagnostics report failures without mutating authored values. Component defaults inherit the resolved mode roles and may be overridden explicitly. Comfortable and compact density derive from a base control height.
+โหมด light และ dark มี semantic map แยกกัน แต่ละ color family มีค่า base, hover, active, on-color, subtle, border และ text ของแต่ละโหมด ค่าที่กำหนดไว้ถือเป็นค่าหลัก ส่วน Global seed ใช้เติมเฉพาะ fallback role ที่ขาด Contrast diagnostics จะแจ้งจุดที่ไม่ผ่านโดยไม่แก้ค่าที่กำหนดไว้ Component default สืบทอด role จากโหมดที่ resolve แล้วและ override ได้โดยตรง ความหนาแน่นแบบ comfortable และ compact คำนวณจาก base control height
 
-## First editor slice
+## ขอบเขตแรกของ editor
 
-The editor exposes every light/dark semantic color in grouped controls, identifies authored versus fallback values, and provides explicit mode/group fallback actions. Seed families, font family and base size, radius/control height, and Button/Field overrides remain available. Seed edits never replace authored mode colors automatically. Contrast failures remain visible and are never silently rewritten.
+Editor เปิดให้แก้ semantic color ของ light/dark ทุกสีผ่าน control ที่จัดเป็นกลุ่ม พร้อมบอกว่าค่าไหนกำหนดเองหรือมาจาก fallback และมี action สำหรับ fallback ระดับโหมดหรือกลุ่มโดยตรง Seed family, font family และ base size, radius/control height รวมถึง Button/Field override ยังแก้ได้ การแก้ seed จะไม่แทนสีของโหมดที่กำหนดไว้โดยอัตโนมัติ Contrast ที่ไม่ผ่านยังคงแสดงให้เห็นและจะไม่ถูกเขียนทับเงียบ ๆ
 
-The shared header switch controls only the Docs App shell and persists its selection. Editor preview colors remain scoped and independent, so an invalid candidate cannot recolor the controls used to repair it. Component Specimen and archived candidate overlays follow their own nearest theme root.
+สวิตช์ใน header ควบคุมเฉพาะ shell ของ Docs App และจำค่าที่เลือกไว้ สีใน preview ของ Editor แยก scope ออกจากกัน ดังนั้น candidate ที่มีปัญหาจะไม่เปลี่ยนสี control ที่ใช้แก้ candidate นั้น Component Specimen เดิมและ visual candidate ที่เก็บถาวรจะใช้ theme root ที่อยู่ใกล้ที่สุดของตัวเอง พฤติกรรม scoped overlay นี้ยังเป็นหลักฐานอยู่ แต่ไม่ได้ทำให้ surface ใดกลายเป็น baseline ปัจจุบัน
